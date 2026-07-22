@@ -1539,6 +1539,225 @@
       }
     }
 
+
+    /* iPhone layout corrections: 375-430 px */
+    @media (max-width: 980px) {
+      *, *::before, *::after {
+        min-width: 0;
+      }
+
+      html,
+      body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: clip;
+      }
+
+      body {
+        padding-top: 58px;
+      }
+
+      .mobile-topbar {
+        height: 58px;
+        grid-template-columns: 72px 42px minmax(0, 1fr) 42px;
+        gap: 6px;
+        padding: 8px max(8px, env(safe-area-inset-right)) 8px max(8px, env(safe-area-inset-left));
+      }
+
+      #mobileMenuBtn {
+        width: 72px;
+        min-width: 72px;
+      }
+
+      .mobile-topbar-lesson {
+        font-size: 13px;
+        line-height: 1.15;
+      }
+
+      main {
+        width: 100%;
+        max-width: 100%;
+        padding: 0 10px calc(36px + env(safe-area-inset-bottom));
+        overflow: clip;
+      }
+
+      .lesson,
+      .lesson-head,
+      .lesson-body,
+      .mobile-section-group,
+      .section,
+      .exercise,
+      .notes-panel,
+      .score-panel {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+      }
+
+      .mobile-section-tabs {
+        top: 58px;
+        width: auto;
+        max-width: none;
+        margin-inline: -10px;
+        padding-inline: 10px 28px;
+        overflow-x: scroll !important;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        touch-action: pan-x;
+        overscroll-behavior-x: contain;
+        scrollbar-width: none;
+      }
+
+      .mobile-section-tab {
+        flex: 0 0 auto;
+        white-space: nowrap;
+      }
+
+      .lesson-controls {
+        width: 100%;
+        overflow-x: scroll !important;
+        -webkit-overflow-scrolling: touch;
+        touch-action: pan-x;
+      }
+
+      .exercise {
+        padding: 13px 12px;
+        overflow: hidden;
+      }
+
+      .exercise-head {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: start;
+        gap: 8px;
+      }
+
+      .exercise-title {
+        font-size: 17px;
+        line-height: 1.25;
+      }
+
+      .exercise-kind {
+        max-width: 132px;
+        font-size: 10px;
+        line-height: 1.25;
+        letter-spacing: .07em;
+        text-align: right;
+        white-space: normal;
+      }
+
+      .prompt {
+        font-size: 16px;
+        line-height: 1.45;
+      }
+
+      .match-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+        width: 100%;
+      }
+
+      .match-row {
+        display: grid;
+        grid-template-columns: minmax(104px, .68fr) minmax(0, 1.32fr);
+        align-items: stretch;
+        gap: 9px;
+        width: 100%;
+      }
+
+      .match-row .mini-card {
+        width: 100%;
+        min-height: 52px;
+        padding: 11px 12px;
+        display: flex;
+        align-items: center;
+        background: var(--cream);
+      }
+
+      .match-row .mini-card .thai {
+        font-size: 18px;
+        line-height: 1.2;
+        overflow-wrap: normal;
+        word-break: normal;
+      }
+
+      .match-row select {
+        width: 100%;
+        min-height: 52px;
+        padding: 9px 34px 9px 11px;
+        font-size: 16px;
+      }
+
+      .memory-row {
+        grid-template-columns: 1fr;
+        gap: 7px;
+      }
+
+      .memory-cue {
+        padding: 9px 11px;
+      }
+
+      .choices,
+      .choice,
+      .answer-input,
+      textarea,
+      select {
+        max-width: 100%;
+      }
+
+      .choice {
+        align-items: center;
+        min-height: 48px;
+      }
+
+      .answer-input,
+      textarea,
+      select {
+        font-size: 16px;
+      }
+
+      .grid-two > .mini-card {
+        min-height: 180px;
+      }
+
+      .match-row > .mini-card {
+        min-height: 52px;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .mobile-topbar {
+        grid-template-columns: 66px 40px minmax(0, 1fr) 40px;
+        gap: 4px;
+        padding-inline: 7px;
+      }
+
+      #mobileMenuBtn {
+        width: 66px;
+        min-width: 66px;
+        padding-inline: 8px;
+        font-size: 12px;
+      }
+
+      .mobile-topbar-lesson {
+        font-size: 12px;
+      }
+
+      .lesson h2 {
+        font-size: 26px;
+      }
+
+      .match-row {
+        grid-template-columns: minmax(96px, .62fr) minmax(0, 1.38fr);
+        gap: 8px;
+      }
+
+      .match-row .mini-card .thai {
+        font-size: 17px;
+      }
+    }
+
     @media print {
       .sidebar, .lesson-controls, .footer-nav, .tools { display: none !important; }
       .app { display: block; }
@@ -5940,7 +6159,11 @@
 
     function saveState() {
       state.activeLesson = activeLesson;
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (_) {
+        // L'interface reste utilisable si le stockage local est bloqué.
+      }
       updateProgress();
     }
 
@@ -6440,19 +6663,20 @@
     }
 
     function setActiveLesson(index, shouldScroll = true) {
-      activeLesson = index;
+      const nextIndex = Math.max(0, Math.min(lessons.length - 1, Number(index)));
+      activeLesson = nextIndex;
       document.querySelectorAll("[data-lesson-panel]").forEach(panel => {
         panel.classList.toggle("active", Number(panel.dataset.lessonPanel) === index);
       });
       document.querySelectorAll(".nav-item").forEach(item => {
         item.classList.toggle("active", Number(item.dataset.lesson) === index);
       });
-      saveState();
       updateMobileChrome();
-      applyMobileSection(index, activeMobileSection(index), false, false);
+      applyMobileSection(activeLesson, activeMobileSection(activeLesson), false, false);
+      saveState();
       setSidebarOpen(false);
       if (!shouldScroll) return;
-      const target = document.getElementById(`lesson-${index}`);
+      const target = document.getElementById(`lesson-${activeLesson}`);
       if (target) {
         const offset = isMobileLayout() ? 78 : 18;
         const top = target.getBoundingClientRect().top + window.scrollY - offset;
@@ -6598,6 +6822,43 @@
       link.download = "progression-portugais-bresilien-a1-b1.json";
       link.click();
       URL.revokeObjectURL(url);
+    });
+
+    if (mobileMenuBtn) {
+      mobileMenuBtn.addEventListener("click", () => setSidebarOpen(true));
+    }
+
+    if (mobileOverlay) {
+      mobileOverlay.addEventListener("click", () => setSidebarOpen(false));
+    }
+
+    if (mobilePrevBtn) {
+      mobilePrevBtn.addEventListener("click", () => {
+        if (activeLesson <= 0) return;
+        setActiveLesson(activeLesson - 1, true);
+      });
+    }
+
+    if (mobileNextBtn) {
+      mobileNextBtn.addEventListener("click", () => {
+        if (activeLesson >= lessons.length - 1) return;
+        setActiveLesson(activeLesson + 1, true);
+      });
+    }
+
+    document.addEventListener("keydown", event => {
+      if (!isMobileLayout()) return;
+      if (event.key === "ArrowLeft" && activeLesson > 0) {
+        setActiveLesson(activeLesson - 1, true);
+      }
+      if (event.key === "ArrowRight" && activeLesson < lessons.length - 1) {
+        setActiveLesson(activeLesson + 1, true);
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      if (!isMobileLayout()) setSidebarOpen(false);
+      updateMobileChrome();
     });
 
     render();
