@@ -1451,6 +1451,94 @@
       }
     }
 
+
+    @media (max-width: 980px) {
+      html,
+      body {
+        max-width: 100%;
+        overflow-x: hidden;
+      }
+
+      .app,
+      main,
+      .lesson,
+      .lesson-head,
+      .lesson-body,
+      .mobile-section-group,
+      .section,
+      .guide,
+      .notes-panel,
+      .score-panel {
+        min-width: 0;
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .mobile-section-tabs,
+      .lesson-controls,
+      .tone-cards,
+      .grid-two,
+      .flashcard-grid,
+      .vocab-table {
+        min-width: 0;
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto !important;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-inline: contain;
+        touch-action: pan-x;
+      }
+
+      .mobile-section-tabs {
+        scroll-snap-type: x proximity;
+        scroll-padding-inline: 10px;
+      }
+
+      .mobile-section-tab {
+        scroll-snap-align: start;
+      }
+
+      .tone-cards,
+      .grid-two,
+      .flashcard-grid {
+        grid-auto-columns: min(82vw, 330px);
+        scroll-snap-type: x mandatory;
+        scroll-padding-inline: 2px;
+      }
+
+      .tone-card,
+      .mini-card,
+      .flashcard {
+        min-width: 0;
+        max-width: 100%;
+        scroll-snap-align: start;
+        scroll-snap-stop: normal;
+      }
+
+      .vocab-table {
+        contain: inline-size;
+      }
+
+      .vocab-table table,
+      table.vocab-table {
+        min-width: 620px;
+      }
+    }
+
+
+    @media (max-width: 980px) {
+      .mobile-section-tabs {
+        -webkit-mask-image: linear-gradient(to right, transparent 0, #000 10px, #000 calc(100% - 28px), transparent 100%);
+        mask-image: linear-gradient(to right, transparent 0, #000 10px, #000 calc(100% - 28px), transparent 100%);
+      }
+
+      .mobile-section-tabs:focus-within {
+        -webkit-mask-image: none;
+        mask-image: none;
+      }
+    }
+
     @media print {
       .sidebar, .lesson-controls, .footer-nav, .tools { display: none !important; }
       .app { display: block; }
@@ -5908,7 +5996,7 @@
     function renderMobileSectionTabs(lessonIndex) {
       const active = activeMobileSection(lessonIndex);
       return `
-        <nav class="mobile-section-tabs" aria-label="Rubriques de la leçon">
+        <nav class="mobile-section-tabs" aria-label="Rubriques de la leçon" data-swipe-label="Faire glisser horizontalement">
           ${mobileSections.map(([key, label]) => `
             <button
               class="mobile-section-tab ${active === key ? "active" : ""}"
@@ -5928,7 +6016,13 @@
         section.classList.toggle("mobile-section-active", section.dataset.mobileSection === sectionKey);
       });
       panel.querySelectorAll("[data-mobile-tab]").forEach(tab => {
-        tab.classList.toggle("active", tab.dataset.mobileTab === sectionKey);
+        const isActive = tab.dataset.mobileTab === sectionKey;
+        tab.classList.toggle("active", isActive);
+        if (isActive && isMobileLayout()) {
+          requestAnimationFrame(() => {
+            tab.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+          });
+        }
       });
       if (persist) {
         state.mobileTabs[lessonKey(lessonIndex)] = sectionKey;
