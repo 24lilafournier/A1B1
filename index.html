@@ -1,1 +1,6512 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portugais brésilien A1-B1 - Workbook interactif</title>
+  <style>
+    :root {
+      --ink: #18211f;
+      --muted: #64716b;
+      --paper: #fbfaf5;
+      --panel: #ffffff;
+      --line: #ded9cc;
+      --thai-red: #f2c94c;
+      --thai-blue: #123b5d;
+      --lotus: #1b7f5a;
+      --jade: #1b7f5a;
+      --saffron: #f2c94c;
+      --sky: #dcefe4;
+      --deep: #123047;
+      --cream: #f7f1dd;
+      --ok: #217a4b;
+      --bad: #b3443f;
+      --shadow: 0 18px 0 rgba(18, 48, 71, .08);
+      --radius: 8px;
+    }
 
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        repeating-linear-gradient(90deg, rgba(45,42,74,.035) 0 1px, transparent 1px 44px),
+        repeating-linear-gradient(0deg, rgba(165,25,49,.026) 0 1px, transparent 1px 44px),
+        var(--paper);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+
+    button, input, select, textarea { font: inherit; }
+
+    button {
+      border: 0;
+      cursor: pointer;
+      color: inherit;
+    }
+
+    .app {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 320px minmax(0, 1fr);
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: auto;
+      padding: 22px 18px;
+      background: rgba(255,255,255,.94);
+      border-right: 1px solid var(--line);
+      backdrop-filter: blur(18px);
+    }
+
+    .brand {
+      padding: 10px 8px 18px;
+      border-bottom: 1px solid var(--line);
+      position: relative;
+    }
+
+    .brand::before {
+      content: "";
+      display: block;
+      width: 88px;
+      height: 8px;
+      margin: 0 0 16px;
+      background:
+        linear-gradient(90deg,
+          var(--lotus) 0 34%,
+          var(--saffron) 34% 66%,
+          var(--thai-blue) 66% 100%);
+      border: 1px solid var(--line);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 30px;
+      line-height: 1.05;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .brand p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .progress-wrap {
+      margin: 18px 8px 16px;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .bar {
+      width: 100%;
+      height: 10px;
+      background: #ece7dc;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar span {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: var(--thai-red);
+    }
+
+    .tools {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 0 8px 18px;
+    }
+
+    .tool-btn, .primary-btn, .ghost-btn, .reset-lesson-btn {
+      min-height: 38px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .tool-btn:hover, .ghost-btn:hover { border-color: var(--jade); }
+
+    button:disabled { opacity: .45; cursor: not-allowed; }
+
+    .reset-lesson-btn {
+      background: transparent;
+      color: #8f3d38;
+      border-color: rgba(143,61,56,.28);
+    }
+
+    .reset-lesson-btn:hover {
+      background: rgba(143,61,56,.06);
+      border-color: rgba(143,61,56,.55);
+    }
+
+    .primary-btn {
+      background: var(--deep);
+      color: #fff;
+      border-color: var(--deep);
+    }
+
+    .nav-list {
+      display: grid;
+      gap: 6px;
+      padding: 0 4px 18px;
+    }
+
+    .nav-item {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 28px 1fr auto;
+      align-items: center;
+      gap: 8px;
+      text-align: left;
+      padding: 9px 8px;
+      border-radius: var(--radius);
+      background: transparent;
+      border: 1px solid transparent;
+    }
+
+    .nav-item:hover, .nav-item.active {
+      background: #fff;
+      border-color: var(--line);
+      box-shadow: 0 8px 18px rgba(37, 60, 55, .06);
+    }
+
+    .nav-item.active .nav-num {
+      background: var(--thai-blue);
+      color: #fff;
+    }
+
+    .nav-num {
+      width: 28px;
+      height: 28px;
+      display: inline-grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--sky);
+      color: var(--deep);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .nav-title {
+      font-size: 13px;
+      font-weight: 750;
+      line-height: 1.2;
+    }
+
+    .nav-meta {
+      margin-top: 3px;
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .nav-score {
+      font-size: 12px;
+      color: var(--jade);
+      font-weight: 800;
+    }
+
+    main {
+      min-width: 0;
+      padding: 28px clamp(18px, 5vw, 70px) 70px;
+    }
+
+
+    .hero {
+      min-height: 430px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(300px, .75fr);
+      align-items: stretch;
+      color: var(--deep);
+      background: #f4f0e6;
+      border: 1px solid #d7cfbf;
+      border-radius: 18px;
+      box-shadow: 0 28px 70px rgba(18, 48, 71, .13);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 7px;
+      background: var(--saffron);
+      z-index: 3;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: 28px;
+      left: 44px;
+      width: 92px;
+      height: 2px;
+      background: var(--lotus);
+      opacity: .9;
+      z-index: 3;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      align-self: center;
+      padding: clamp(58px, 7vw, 92px) clamp(34px, 6vw, 78px);
+    }
+
+    .kicker {
+      margin: 0 0 22px;
+      color: var(--lotus);
+      font-size: 12px;
+      font-weight: 850;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .hero h2 {
+      margin: 0;
+      max-width: 780px;
+      color: var(--deep);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(48px, 5.4vw, 78px);
+      font-weight: 600;
+      line-height: .98;
+      letter-spacing: -.025em;
+      text-wrap: balance;
+    }
+
+    .hero h2 em {
+      color: var(--lotus);
+      font-weight: 600;
+    }
+
+    .hero p {
+      max-width: 690px;
+      margin: 24px 0 0;
+      padding: 0;
+      border: 0;
+      color: #53605b;
+      font-size: 17px;
+      line-height: 1.65;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 30px;
+    }
+
+    .hero-chip {
+      padding: 8px 12px;
+      border: 1px solid #cfc6b5;
+      border-radius: 999px;
+      background: rgba(255,255,255,.56);
+      color: var(--deep);
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: .01em;
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 100%;
+      display: flex;
+      align-items: flex-end;
+      padding: clamp(34px, 5vw, 56px);
+      color: #fff;
+      background: var(--deep);
+      overflow: hidden;
+      border-left: 1px solid rgba(18,48,71,.12);
+      isolation: isolate;
+    }
+
+    .hero-visual::before {
+      content: "";
+      position: absolute;
+      width: 360px;
+      height: 360px;
+      right: -155px;
+      top: -120px;
+      border: 52px solid rgba(242,201,76,.95);
+      border-radius: 50%;
+      z-index: -1;
+    }
+
+    .hero-visual::after {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      right: -40px;
+      bottom: -135px;
+      border-radius: 48% 52% 0 0;
+      background: var(--lotus);
+      transform: rotate(-17deg);
+      z-index: -1;
+    }
+
+    .hero-route {
+      width: 100%;
+      position: relative;
+      display: grid;
+      gap: 0;
+    }
+
+    .route-step {
+      display: grid;
+      grid-template-columns: 58px 1fr;
+      align-items: baseline;
+      gap: 14px;
+      padding: 18px 0;
+      border-top: 1px solid rgba(255,255,255,.28);
+    }
+
+    .route-step:last-child {
+      border-bottom: 1px solid rgba(255,255,255,.28);
+    }
+
+    .route-step strong {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 34px;
+      line-height: 1;
+      font-weight: 500;
+      color: #fff;
+    }
+
+    .route-step span {
+      color: rgba(255,255,255,.82);
+      font-size: 13px;
+      line-height: 1.35;
+      font-weight: 700;
+    }
+
+    .route-label {
+      margin: 0 0 16px;
+      color: rgba(255,255,255,.62);
+      font-size: 11px;
+      font-weight: 850;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    .overview {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 18px 0 24px;
+    }
+
+    .guide {
+      margin: 0 0 24px;
+      padding: clamp(18px, 3vw, 28px);
+      background: rgba(255,255,255,.86);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .guide h2 {
+      margin: 0 0 8px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(26px, 3vw, 38px);
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    .guide p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 860px;
+    }
+
+    .tone-cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .tone-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px;
+      min-height: 120px;
+    }
+
+    .tone-card strong {
+      display: block;
+      font-size: 18px;
+      color: var(--deep);
+    }
+
+    .tone-card span {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .metric {
+      padding: 15px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .metric::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--thai-red);
+    }
+
+    .metric strong {
+      display: block;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 26px;
+      line-height: 1;
+    }
+
+    .metric span {
+      display: block;
+      margin-top: 5px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+
+    .lesson {
+      display: none;
+      background: rgba(255,255,255,.86);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .lesson.active { display: block; }
+
+    .lesson-head {
+      padding: clamp(20px, 4vw, 38px);
+      background:
+        linear-gradient(90deg, var(--thai-red) 0 12px, transparent 12px),
+        var(--cream);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .lesson-topline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 750;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 9px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--deep);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .lesson h2 {
+      margin: 12px 0 8px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(30px, 4vw, 52px);
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    .lesson-summary {
+      max-width: 780px;
+      color: var(--muted);
+      margin: 0;
+      font-size: 16px;
+    }
+
+    .unit-status {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 18px;
+      max-width: 820px;
+    }
+
+    .unit-status div {
+      padding: 10px 12px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      min-height: 62px;
+    }
+
+    .unit-status span {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .unit-status strong {
+      display: block;
+      margin-top: 4px;
+      color: var(--thai-blue);
+      font-size: 18px;
+      line-height: 1.1;
+    }
+
+
+    .lesson-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .lesson-body {
+      display: grid;
+      gap: 22px;
+      padding: clamp(18px, 4vw, 38px);
+    }
+
+    .section {
+      display: grid;
+      gap: 12px;
+    }
+
+    .section h3 {
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--thai-blue);
+    }
+
+    .section h3::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: var(--line);
+    }
+
+    .note {
+      padding: 14px 16px;
+      border-left: 4px solid var(--saffron);
+      background: #fff8e8;
+      border-radius: 0 var(--radius) var(--radius) 0;
+      color: #57422a;
+    }
+
+    .thai {
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 1.15em;
+    }
+
+    .translit {
+      color: var(--jade);
+      font-weight: 750;
+    }
+
+    .grid-two {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 12px;
+    }
+
+    .mini-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+
+    .mini-card h4 {
+      margin: 0 0 8px;
+      font-size: 15px;
+    }
+
+    .vocab-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .vocab-table th, .vocab-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+      font-size: 14px;
+    }
+
+    .vocab-table th {
+      background: var(--thai-blue);
+      color: #fff;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+
+    .vocab-table td:nth-child(2) {
+      font-weight: 750;
+      color: var(--thai-blue);
+    }
+
+    .vocab-table tr:last-child td { border-bottom: 0; }
+
+    .tone-sequence {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 6px;
+    }
+
+    .tone-badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 22px;
+      padding: 2px 7px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--thai-blue);
+      font-size: 11px;
+      font-weight: 850;
+      white-space: nowrap;
+    }
+
+    .tone-badge.low { color: #8a4c12; background: #fff8e8; }
+    .tone-badge.falling { color: #9c2438; background: #f8e9ec; }
+    .tone-badge.high { color: #8a1b76; background: #faeaf6; }
+    .tone-badge.rising { color: #1f6b5f; background: #e9f5f2; }
+
+    .flashcard-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .flashcard {
+      min-height: 150px;
+      display: grid;
+      grid-template-rows: 1fr auto;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      overflow: hidden;
+    }
+
+    .flashcard-btn {
+      width: 100%;
+      min-height: 112px;
+      padding: 16px;
+      background: var(--cream);
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .flashcard.flipped .flashcard-btn {
+      background: var(--thai-blue);
+      color: #fff;
+    }
+
+    .flashcard-label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--thai-red);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .flashcard.flipped .flashcard-label {
+      color: rgba(255,255,255,.72);
+    }
+
+    .flashcard-main {
+      display: block;
+      font-size: 20px;
+      font-weight: 850;
+      line-height: 1.15;
+    }
+
+    .flashcard-extra {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .flashcard.flipped .flashcard-extra {
+      color: rgba(255,255,255,.82);
+    }
+
+    .flashcard-back { display: none; }
+    .flashcard.flipped .flashcard-front { display: none; }
+    .flashcard.flipped .flashcard-back { display: block; }
+
+    .flashcard-check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 10px;
+      font-size: 13px;
+      color: var(--deep);
+      font-weight: 750;
+    }
+
+    .exercise {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: grid;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .exercise::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--thai-red);
+    }
+
+    .exercise-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: 12px;
+    }
+
+    .exercise-title {
+      margin: 0;
+      font-weight: 800;
+    }
+
+    .exercise-kind {
+      white-space: nowrap;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+
+    .prompt {
+      margin: 0;
+      color: var(--deep);
+    }
+
+    .answer-input, textarea, select {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fffdf8;
+      padding: 10px 11px;
+      color: var(--ink);
+      outline: none;
+    }
+
+    textarea { min-height: 92px; resize: vertical; }
+
+    .answer-input:focus, textarea:focus, select:focus {
+      border-color: var(--jade);
+      box-shadow: 0 0 0 3px rgba(31,122,104,.12);
+    }
+
+    .choices {
+      display: grid;
+      gap: 8px;
+    }
+
+    .choice {
+      display: flex;
+      gap: 9px;
+      align-items: start;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fffdf8;
+    }
+
+    .match-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 10px;
+    }
+
+    .match-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 8px;
+      align-items: center;
+    }
+
+    .memory-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .memory-row {
+      display: grid;
+      grid-template-columns: minmax(160px, .7fr) minmax(0, 1fr);
+      gap: 10px;
+      align-items: center;
+    }
+
+    .memory-cue {
+      padding: 10px 12px;
+      background: var(--cream);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      font-weight: 800;
+      color: var(--thai-blue);
+    }
+
+    .memory-rule {
+      margin: 0;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff8e8;
+      color: #57422a;
+      font-size: 13px;
+      font-weight: 750;
+    }
+
+    .feedback {
+      display: none;
+      padding: 9px 10px;
+      border-radius: var(--radius);
+      font-size: 13px;
+      font-weight: 750;
+    }
+
+    .feedback.ok {
+      display: block;
+      color: var(--ok);
+      background: rgba(33, 122, 75, .1);
+    }
+
+    .feedback.bad {
+      display: block;
+      color: var(--bad);
+      background: rgba(179, 68, 63, .1);
+    }
+
+    .score-panel {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #f5f1e8;
+    }
+
+    .score-panel strong {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 24px;
+    }
+
+    .notes-panel {
+      display: grid;
+      gap: 10px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+    }
+
+    .notes-panel h3 {
+      margin: 0;
+      font-size: 18px;
+      color: var(--thai-blue);
+    }
+
+    .notes-panel p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .dialogue {
+      display: grid;
+      gap: 8px;
+    }
+
+    .line {
+      padding: 10px 12px;
+      border-radius: var(--radius);
+      background: #f7f4eb;
+      border: 1px solid var(--line);
+    }
+
+    .line b { color: var(--lotus); }
+
+    .polite-chip {
+      display: inline-flex;
+      margin-left: 6px;
+      padding: 2px 7px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      vertical-align: middle;
+    }
+
+    .footer-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 8px;
+    }
+
+    .print-note {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .mobile-topbar,
+    .mobile-section-tabs,
+    .mobile-overlay {
+      display: none;
+    }
+
+    .mobile-section-group:not(.section):not(.notes-panel):not(.score-panel) {
+      display: grid;
+      gap: 22px;
+    }
+
+    @media (max-width: 980px) {
+      body {
+        padding-top: 56px;
+      }
+
+      .mobile-topbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        height: 56px;
+        display: grid;
+        grid-template-columns: auto 42px minmax(0, 1fr) 42px;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 10px;
+        background: rgba(255,255,255,.97);
+        border-bottom: 1px solid var(--line);
+        backdrop-filter: blur(14px);
+      }
+
+      .mobile-topbar-title {
+        min-width: 0;
+        text-align: center;
+      }
+
+      .mobile-topbar-label {
+        display: none;
+      }
+
+      .mobile-topbar-lesson {
+        display: block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        color: var(--deep);
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .mobile-icon-btn {
+        min-width: 42px;
+        min-height: 42px;
+        padding: 0 10px;
+        display: inline-grid;
+        place-items: center;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: #fff;
+        color: var(--deep);
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      #mobileMenuBtn {
+        min-width: 66px;
+      }
+
+      .mobile-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 1001;
+        background: rgba(24,33,31,.30);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity .2s ease;
+      }
+
+      body.sidebar-open {
+        overflow: hidden;
+      }
+
+      body.sidebar-open .mobile-overlay {
+        display: block;
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .app {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1002;
+        width: min(86vw, 340px);
+        height: 100vh;
+        padding: 16px 14px;
+        border-right: 1px solid var(--line);
+        border-bottom: 0;
+        box-shadow: 0 20px 50px rgba(18,48,71,.18);
+        transform: translateX(-100%);
+        transition: transform .22s ease;
+      }
+
+      body.sidebar-open .sidebar {
+        transform: translateX(0);
+      }
+
+      .brand {
+        padding: 4px 6px 12px;
+      }
+
+      .brand::before {
+        height: 5px;
+        margin-bottom: 10px;
+      }
+
+      .brand h1 {
+        font-size: 24px;
+      }
+
+      .brand p {
+        font-size: 12px;
+      }
+
+      .progress-wrap {
+        margin: 12px 6px;
+      }
+
+      .tools {
+        grid-template-columns: 1fr 1fr;
+        margin: 0 6px 12px;
+      }
+
+      .nav-list {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+
+      .nav-item {
+        padding: 7px 6px;
+      }
+
+      main {
+        padding: 0 10px 42px;
+      }
+
+      .hero,
+      .overview {
+        display: none;
+      }
+
+      .lesson {
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        background: transparent;
+      }
+
+      .lesson-head {
+        padding: 18px 6px 12px;
+        background: transparent;
+        border-bottom: 0;
+      }
+
+      .lesson-topline {
+        gap: 6px 10px;
+        font-size: 11px;
+      }
+
+      .pill {
+        padding: 4px 8px;
+        font-size: 11px;
+      }
+
+      .lesson h2 {
+        margin: 10px 0 6px;
+        font-size: clamp(26px, 7vw, 34px);
+        line-height: 1.02;
+      }
+
+      .lesson-summary {
+        display: -webkit-box;
+        overflow: hidden;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        font-size: 14px;
+        line-height: 1.45;
+      }
+
+      .unit-status {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+        margin-top: 12px;
+      }
+
+      .unit-status div {
+        min-height: 52px;
+        padding: 8px;
+      }
+
+      .unit-status span {
+        font-size: 9px;
+        letter-spacing: .04em;
+      }
+
+      .unit-status strong {
+        font-size: 15px;
+      }
+
+      .lesson-controls {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 7px;
+        margin-top: 10px;
+        overflow-x: auto;
+        padding-bottom: 2px;
+        scrollbar-width: none;
+      }
+
+      .lesson-controls::-webkit-scrollbar,
+      .mobile-section-tabs::-webkit-scrollbar,
+      .tone-cards::-webkit-scrollbar,
+      .grid-two::-webkit-scrollbar,
+      .flashcard-grid::-webkit-scrollbar {
+        display: none;
+      }
+
+      .lesson-controls [data-check-lesson] {
+        display: none;
+      }
+
+      .lesson-controls button {
+        flex: 0 0 auto;
+        min-height: 38px;
+        padding: 7px 11px;
+        font-size: 12px;
+      }
+
+      .mobile-section-tabs {
+        position: sticky;
+        top: 56px;
+        z-index: 40;
+        display: flex;
+        gap: 6px;
+        margin: 0 -10px;
+        padding: 8px 10px;
+        overflow-x: auto;
+        background: rgba(251,250,245,.97);
+        border-top: 1px solid rgba(222,217,204,.65);
+        border-bottom: 1px solid var(--line);
+        backdrop-filter: blur(12px);
+        scrollbar-width: none;
+      }
+
+      .mobile-section-tab {
+        flex: 0 0 auto;
+        min-height: 36px;
+        padding: 7px 12px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: #fff;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .mobile-section-tab.active {
+        background: var(--deep);
+        border-color: var(--deep);
+        color: #fff;
+      }
+
+      .lesson-body {
+        gap: 14px;
+        padding: 14px 4px 24px;
+      }
+
+      .mobile-section-group {
+        display: none !important;
+        gap: 14px;
+      }
+
+      .mobile-section-group.mobile-section-active {
+        display: grid !important;
+      }
+
+      .section {
+        gap: 10px;
+      }
+
+      .section > h3,
+      .notes-panel > h3 {
+        display: none;
+      }
+
+      .guide {
+        margin: 0;
+        padding: 16px;
+        border-radius: 12px;
+        box-shadow: none;
+      }
+
+      .guide h2 {
+        font-size: 24px;
+      }
+
+      .guide p {
+        font-size: 13px;
+      }
+
+      .tone-cards,
+      .grid-two,
+      .flashcard-grid {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(260px, 82vw);
+        grid-template-columns: none;
+        gap: 10px;
+        overflow-x: auto;
+        scroll-snap-type: x proximity;
+        scrollbar-width: none;
+      }
+
+      .tone-card,
+      .mini-card,
+      .flashcard {
+        scroll-snap-align: start;
+      }
+
+      .tone-card {
+        min-height: 118px;
+      }
+
+      .mini-card {
+        min-height: 180px;
+      }
+
+      .flashcard {
+        min-height: 155px;
+      }
+
+      .vocab-table {
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .vocab-table th,
+      .vocab-table td {
+        min-width: 140px;
+        padding: 9px 10px;
+        font-size: 13px;
+      }
+
+      .line,
+      .exercise,
+      .notes-panel,
+      .score-panel {
+        border-radius: 10px;
+      }
+
+      .exercise {
+        padding: 14px;
+      }
+
+      .answer-input,
+      textarea,
+      select {
+        min-height: 44px;
+        font-size: 16px;
+      }
+
+      textarea {
+        min-height: 120px;
+      }
+
+      .score-panel {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .footer-nav {
+        display: none;
+      }
+
+      .mobile-bottom-nav {
+        display: none !important;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .mobile-topbar {
+        grid-template-columns: 62px 40px minmax(0, 1fr) 40px;
+        gap: 4px;
+        padding-inline: 7px;
+      }
+
+      .mobile-icon-btn {
+        min-width: 40px;
+        min-height: 40px;
+        padding: 0 8px;
+      }
+
+      #mobileMenuBtn {
+        min-width: 62px;
+        font-size: 12px;
+      }
+
+      .lesson h2 {
+        font-size: 27px;
+      }
+
+      .unit-status strong {
+        font-size: 14px;
+      }
+
+      .tone-cards,
+      .grid-two,
+      .flashcard-grid {
+        grid-auto-columns: minmax(250px, 86vw);
+      }
+    }
+
+    @media print {
+      .sidebar, .lesson-controls, .footer-nav, .tools { display: none !important; }
+      .app { display: block; }
+      main { padding: 0; }
+      .lesson { display: block !important; break-after: page; box-shadow: none; border: 0; }
+      .hero { color: #000; background: #fff; box-shadow: none; border: 1px solid #ddd; }
+      .hero-visual { display: none; }
+      .hero::before, .hero::after { display: none; }
+      .exercise { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-topbar" aria-label="Navigation mobile">
+    <button class="mobile-icon-btn" id="mobileMenuBtn" type="button" aria-label="Ouvrir la liste des leçons">Leçons</button>
+    <button class="mobile-icon-btn" id="mobilePrevBtn" type="button" aria-label="Leçon précédente">←</button>
+    <div class="mobile-topbar-title">
+      <span class="mobile-topbar-label">Workbook</span>
+      <span class="mobile-topbar-lesson" id="mobileTopbarLesson">Leçon 1</span>
+    </div>
+    <button class="mobile-icon-btn" id="mobileNextBtn" type="button" aria-label="Leçon suivante">→</button>
+  </div>
+  <div class="mobile-overlay" id="mobileOverlay" aria-hidden="true"></div>
+  <div class="app">
+    <aside class="sidebar" aria-label="Navigation du workbook">
+      <div class="brand">
+        <h1>Português<br>A1-B1</h1>
+        <p>Workbook interactif de portugais brésilien pour adultes. Progression A1-B1, grammaire, vocabulaire et usages courants.</p>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-label">
+          <span>Progression globale</span>
+          <strong id="globalProgressText">0%</strong>
+        </div>
+        <div class="bar" aria-hidden="true"><span id="globalProgressBar"></span></div>
+      </div>
+      <div class="tools">
+        <button class="tool-btn" id="exportBtn" type="button">Exporter</button>
+        <button class="tool-btn" id="resetBtn" type="button">Tout réinitialiser</button>
+      </div>
+      <nav class="nav-list" id="lessonNav"></nav>
+    </aside>
+
+    <main>
+      <section class="hero" aria-labelledby="heroTitle">
+        <div class="hero-content">
+          <p class="kicker">Portugais brésilien · A1-B1 · adultes</p>
+          <h2 id="heroTitle">Workbook de portugais brésilien</h2>
+          <p>Progression structurée du niveau A1 au niveau B1 : prononciation, grammaire, vocabulaire, dialogues et exercices.</p>
+          <div class="hero-meta" aria-label="Points forts">
+            <span class="hero-chip">Prononciation guidée</span>
+            <span class="hero-chip">Usages du Brésil</span>
+            <span class="hero-chip">Progression enregistrée</span>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-route">
+            <p class="route-label">Niveaux</p>
+            <div class="route-step"><strong>A1</strong><span>Bases de la communication</span></div>
+            <div class="route-step"><strong>A2</strong><span>Consolider les échanges</span></div>
+            <div class="route-step"><strong>B1</strong><span>Gagner en autonomie</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="overview" aria-label="Résumé du workbook">
+        <div class="metric"><strong>30</strong><span>leçons</span></div>
+        <div class="metric"><strong>180+</strong><span>exercices</span></div>
+        <div class="metric"><strong>3</strong><span>paliers</span></div>
+        <div class="metric"><strong>A1-B1</strong><span>niveau visé</span></div>
+      </section>
+
+      <div id="lessonContainer"></div>
+    </main>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "ptbr-a1-b1-workbook-v2";
+
+    const lessons = [
+  {
+    "title": "Saluer et se présenter",
+    "level": "A1.0",
+    "focus": "Saluer, se présenter, demander le prénom",
+    "summary": "Premiers échanges : saluer, dire son prénom, demander celui de l’autre et prendre congé.",
+    "alphabet": "Au Brésil, oi est très courant. Le j se prononce comme le j français de « journal » et le o final non accentué tend vers « ou ».",
+    "grammar": [
+      "Você correspond souvent à tu/vous et commande le verbe à la 3e personne.",
+      "Chamar-se : eu me chamo, você se chama. On entend aussi meu nome é...",
+      "Tudo bem? est la formule passe-partout pour demander si ça va."
+    ],
+    "vocab": [
+      [
+        "oi",
+        "oy",
+        "salut / bonjour"
+      ],
+      [
+        "bom dia",
+        "bon djia",
+        "bonjour, le matin"
+      ],
+      [
+        "boa tarde",
+        "boa tardji",
+        "bonjour, l’après-midi"
+      ],
+      [
+        "boa noite",
+        "boa noïtchi",
+        "bonsoir / bonne nuit"
+      ],
+      [
+        "eu me chamo...",
+        "éou mi chamo",
+        "je m’appelle..."
+      ],
+      [
+        "qual é o seu nome?",
+        "koual é ou séou nomi",
+        "comment vous appelez-vous ?"
+      ],
+      [
+        "tudo bem?",
+        "toudou bèïng",
+        "ça va ?"
+      ],
+      [
+        "até logo",
+        "até logo",
+        "à bientôt"
+      ]
+    ],
+    "dialogue": [
+      [
+        "A",
+        "Oi! Tudo bem?",
+        "Formule très fréquente.",
+        "Salut ! Ça va ?"
+      ],
+      [
+        "B",
+        "Tudo bem. Eu me chamo Clara. E você?",
+        "",
+        "Ça va. Je m’appelle Clara. Et vous ?"
+      ],
+      [
+        "A",
+        "Eu me chamo Lucas. Prazer!",
+        "Prazer = enchanté(e).",
+        "Je m’appelle Lucas. Enchanté !"
+      ],
+      [
+        "B",
+        "Prazer! Até logo.",
+        "",
+        "Enchantée ! À bientôt."
+      ]
+    ],
+    "culture": "Você peut être familier ou neutre selon la région. Pour un premier contact courant, c’est généralement la forme la plus simple.",
+    "exercises": [
+      {
+        "type": "choice",
+        "title": "Compréhension",
+        "prompt": "Que signifie « Tudo bem? » ?",
+        "options": [
+          "Ça va ?",
+          "Quel est votre nom ?",
+          "À demain"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "type",
+        "title": "Présentation",
+        "prompt": "Écris : Je m’appelle Clara.",
+        "answers": [
+          "eu me chamo clara",
+          "me chamo clara",
+          "meu nome e clara",
+          "meu nome é clara"
+        ],
+        "displayAnswer": "Eu me chamo Clara."
+      },
+      {
+        "type": "match",
+        "title": "Formules",
+        "prompt": "Associe chaque expression à son sens.",
+        "pairs": [
+          [
+            "bom dia",
+            "bonjour, le matin"
+          ],
+          [
+            "boa noite",
+            "bonsoir / bonne nuit"
+          ],
+          [
+            "até logo",
+            "à bientôt"
+          ]
+        ]
+      },
+      {
+        "type": "type",
+        "title": "Question",
+        "prompt": "Écris : Comment vous appelez-vous ?",
+        "answers": [
+          "qual e o seu nome",
+          "qual é o seu nome",
+          "como voce se chama",
+          "como você se chama"
+        ],
+        "displayAnswer": "Qual é o seu nome?"
+      },
+      {
+        "type": "free",
+        "title": "Mini-dialogue",
+        "prompt": "Écris ou joue un dialogue de 5 lignes : bonjour, ça va, prénom, enchanté, au revoir."
+      }
+    ]
+  },
+  {
+    "title": "Repères de prononciation",
+    "level": "A1.0",
+    "focus": "Prononciation : ão, nh, lh, r, t/d",
+    "summary": "Premiers repères pour éviter une prononciation trop francisée : voyelles nasales, nh, lh, r et t/d devant i.",
+    "alphabet": "On vise une prononciation brésilienne large : ão nasal, nh proche de « gn », lh mouillé, r initial souvent fort, t/d souvent tch/dj devant i.",
+    "grammar": [
+      "ão est nasal : pão, não, informação. Ne prononce pas un n final séparé.",
+      "nh ≈ « gn » : manhã. lh ≈ un son mouillé : trabalho.",
+      "En début de mot et dans rr, le r est souvent fort : Rio, carro.",
+      "Devant i, t et d deviennent souvent tch et dj : noite, dia, cidade."
+    ],
+    "vocab": [
+      [
+        "não",
+        "na-on nasal",
+        "non / ne... pas"
+      ],
+      [
+        "pão",
+        "pa-on nasal",
+        "pain"
+      ],
+      [
+        "manhã",
+        "magnan nasal",
+        "matin / demain matin"
+      ],
+      [
+        "trabalho",
+        "trabaliou",
+        "travail / je travaille"
+      ],
+      [
+        "Rio",
+        "hiou",
+        "Rio"
+      ],
+      [
+        "carro",
+        "kahou",
+        "voiture"
+      ],
+      [
+        "dia",
+        "djia",
+        "jour"
+      ],
+      [
+        "noite",
+        "noïtchi",
+        "nuit / soir"
+      ]
+    ],
+    "dialogue": [
+      [
+        "A",
+        "Você trabalha no Rio?",
+        "Le r initial est souvent fortement expiré.",
+        "Vous travaillez à Rio ?"
+      ],
+      [
+        "B",
+        "Não. Eu trabalho em São Paulo.",
+        "São contient la même nasalité que não.",
+        "Non. Je travaille à São Paulo."
+      ],
+      [
+        "A",
+        "Você vai amanhã?",
+        "nh est proche de « gn ».",
+        "Vous y allez demain ?"
+      ],
+      [
+        "B",
+        "Vou de manhã.",
+        "",
+        "J’y vais le matin."
+      ]
+    ],
+    "culture": "Il n’existe pas un seul accent brésilien. Rio, São Paulo, Salvador, Recife et Porto Alegre ont des réalisations différentes.",
+    "exercises": [
+      {
+        "type": "choice",
+        "title": "Écoute mentale",
+        "prompt": "Dans « dia », le d est souvent prononcé :",
+        "options": [
+          "dj",
+          "th",
+          "g dur"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "type",
+        "title": "Orthographe",
+        "prompt": "Écris le mot portugais pour « non ».",
+        "answers": [
+          "nao",
+          "não"
+        ],
+        "displayAnswer": "não"
+      },
+      {
+        "type": "match",
+        "title": "Sons",
+        "prompt": "Associe.",
+        "pairs": [
+          [
+            "nh",
+            "son proche de gn"
+          ],
+          [
+            "lh",
+            "son mouillé"
+          ],
+          [
+            "ão",
+            "voyelle nasale"
+          ]
+        ]
+      },
+      {
+        "type": "choice",
+        "title": "Prononciation",
+        "prompt": "Quel mot contient un r fort au début ?",
+        "options": [
+          "Rio",
+          "caro",
+          "dia"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "free",
+        "title": "Routine orale",
+        "prompt": "Lis : não, pão, manhã, trabalho, Rio, carro, dia, noite. Note les deux sons les plus difficiles."
+      }
+    ]
+  },
+  {
+    "title": "Ser et estar au présent",
+    "level": "A1.1",
+    "focus": "Ser et estar au présent",
+    "summary": "On distingue l’identité, l’origine et les caractéristiques permanentes des états et de la localisation.",
+    "alphabet": "À l’oral familier, estou/está deviennent souvent tô/tá. On apprend d’abord les formes complètes.",
+    "grammar": [
+      "Ser : eu sou, você é, nós somos, vocês são.",
+      "Estar : eu estou, você está, nós estamos, vocês estão.",
+      "Ser sert pour l’identité, la profession, l’origine et les caractéristiques.",
+      "Estar sert pour l’état temporaire et la localisation."
+    ],
+    "vocab": [
+      [
+        "ser",
+        "sèr",
+        "être : identité / caractéristique"
+      ],
+      [
+        "estar",
+        "estar",
+        "être : état / localisation"
+      ],
+      [
+        "eu sou francesa",
+        "éou so-u franséza",
+        "je suis française"
+      ],
+      [
+        "ele é professor",
+        "éli é proféssor",
+        "il est professeur"
+      ],
+      [
+        "estou cansada",
+        "esto-u cansada",
+        "je suis fatiguée"
+      ],
+      [
+        "estamos em casa",
+        "estamous éïng casa",
+        "nous sommes à la maison"
+      ],
+      [
+        "feliz",
+        "féliz",
+        "heureux / heureuse"
+      ],
+      [
+        "ocupado / ocupada",
+        "okoupadou / okoupada",
+        "occupé / occupée"
+      ]
+    ],
+    "dialogue": [
+      [
+        "A",
+        "Você é brasileira?",
+        "",
+        "Vous êtes brésilienne ?"
+      ],
+      [
+        "B",
+        "Não, sou francesa. Mas estou no Brasil agora.",
+        "Le sujet eu peut être omis.",
+        "Non, je suis française. Mais je suis au Brésil maintenant."
+      ],
+      [
+        "A",
+        "Você está de férias?",
+        "",
+        "Vous êtes en vacances ?"
+      ],
+      [
+        "B",
+        "Não, estou aqui a trabalho.",
+        "",
+        "Non, je suis ici pour le travail."
+      ]
+    ],
+    "culture": "Tô, tá et tamo sont naturels à l’oral familier, mais on garde estou, está et estamos dans un écrit soigné.",
+    "exercises": [
+      {
+        "type": "choice",
+        "title": "Choisir le verbe",
+        "prompt": "Pour une localisation actuelle, on utilise surtout :",
+        "options": [
+          "estar",
+          "ser",
+          "ter"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "type",
+        "title": "Identité",
+        "prompt": "Traduis : Je suis française.",
+        "answers": [
+          "eu sou francesa",
+          "sou francesa"
+        ],
+        "displayAnswer": "Eu sou francesa."
+      },
+      {
+        "type": "match",
+        "title": "Ser ou estar",
+        "prompt": "Associe.",
+        "pairs": [
+          [
+            "Ela é médica.",
+            "profession"
+          ],
+          [
+            "Ela está cansada.",
+            "état temporaire"
+          ],
+          [
+            "Ela está em Recife.",
+            "localisation"
+          ]
+        ]
+      },
+      {
+        "type": "type",
+        "title": "État",
+        "prompt": "Traduis : Nous sommes à la maison.",
+        "answers": [
+          "nos estamos em casa",
+          "nós estamos em casa",
+          "estamos em casa"
+        ],
+        "displayAnswer": "Nós estamos em casa."
+      },
+      {
+        "type": "free",
+        "title": "Portrait minute",
+        "prompt": "Présente-toi en 5 phrases : nationalité, activité, ville actuelle, humeur et état du jour."
+      }
+    ]
+  },
+  {
+    "title": "Articles, genre et pluriel",
+    "level": "A1.1",
+    "focus": "Articles, genre et pluriel",
+    "summary": "Base du groupe nominal : articles définis et indéfinis, genre des noms et formation du pluriel.",
+    "alphabet": "Le e final non accentué sonne souvent comme i : cidade ≈ « cidadji ». Le o final tend vers « ou » : livro ≈ « livrou ».",
+    "grammar": [
+      "Articles définis : o, a, os, as. Indéfinis : um, uma, uns, umas.",
+      "Le genre se mémorise avec le nom : o problema, a cidade, o dia, a mão.",
+      "Pluriel courant : voyelle + s ; -m devient -ns ; -l devient souvent -is.",
+      "L’adjectif s’accorde : uma cidade bonita, dois livros novos."
+    ],
+    "vocab": [
+      [
+        "o livro",
+        "ou livrou",
+        "le livre"
+      ],
+      [
+        "a cidade",
+        "a cidadji",
+        "la ville"
+      ],
+      [
+        "um café",
+        "oung café",
+        "un café"
+      ],
+      [
+        "uma amiga",
+        "ouma amiga",
+        "une amie"
+      ],
+      [
+        "os restaurantes",
+        "ous héstaourantchis",
+        "les restaurants"
+      ],
+      [
+        "as praias",
+        "as praias",
+        "les plages"
+      ],
+      [
+        "o problema",
+        "ou probléma",
+        "le problème"
+      ],
+      [
+        "a mão",
+        "a ma-on nasal",
+        "la main"
+      ]
+    ],
+    "dialogue": [
+      [
+        "A",
+        "É uma cidade grande?",
+        "",
+        "C’est une grande ville ?"
+      ],
+      [
+        "B",
+        "Sim. Tem muitos restaurantes e praias bonitas.",
+        "Tem = il y a, courant à l’oral.",
+        "Oui. Il y a beaucoup de restaurants et de belles plages."
+      ],
+      [
+        "A",
+        "E o transporte?",
+        "",
+        "Et les transports ?"
+      ],
+      [
+        "B",
+        "Os ônibus são bons, mas o trânsito é difícil.",
+        "",
+        "Les bus sont bien, mais la circulation est difficile."
+      ]
+    ],
+    "culture": "L’article devant un prénom varie selon les régions : a Ana est fréquent dans certaines zones et absent dans d’autres.",
+    "exercises": [
+      {
+        "type": "choice",
+        "title": "Genre",
+        "prompt": "Quel article convient devant « problema » ?",
+        "options": [
+          "o",
+          "a",
+          "as"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "type",
+        "title": "Groupe nominal",
+        "prompt": "Traduis : une belle ville.",
+        "answers": [
+          "uma cidade bonita"
+        ],
+        "displayAnswer": "uma cidade bonita"
+      },
+      {
+        "type": "match",
+        "title": "Articles",
+        "prompt": "Associe.",
+        "pairs": [
+          [
+            "o livro",
+            "le livre"
+          ],
+          [
+            "uma amiga",
+            "une amie"
+          ],
+          [
+            "as praias",
+            "les plages"
+          ]
+        ]
+      },
+      {
+        "type": "type",
+        "title": "Pluriel",
+        "prompt": "Mets au pluriel : o restaurante novo.",
+        "answers": [
+          "os restaurantes novos"
+        ],
+        "displayAnswer": "os restaurantes novos"
+      },
+      {
+        "type": "free",
+        "title": "Inventaire",
+        "prompt": "Décris une pièce ou un quartier avec huit groupes nominaux : quatre au singulier et quatre au pluriel."
+      }
+    ]
+  },
+  {
+    "title": "Présent régulier : -ar, -er, -ir",
+    "level": "A1.1",
+    "focus": "Présent régulier : -ar, -er, -ir",
+    "summary": "Conjuguer les verbes réguliers au présent, former la négation et utiliser a gente à l’oral.",
+    "alphabet": "A gente est très courant à l’oral et prend un verbe au singulier : a gente trabalha.",
+    "grammar": [
+      "-AR : trabalho, trabalha, trabalhamos, trabalham.",
+      "-ER : aprendo, aprende, aprendemos, aprendem.",
+      "-IR : abro, abre, abrimos, abrem.",
+      "Négation : não devant le verbe. La question garde souvent le même ordre."
+    ],
+    "vocab": [
+      [
+        "trabalhar",
+        "trabalhar",
+        "travailler"
+      ],
+      [
+        "estudar",
+        "estoudar",
+        "étudier"
+      ],
+      [
+        "morar",
+        "morar",
+        "habiter"
+      ],
+      [
+        "aprender",
+        "aprendèr",
+        "apprendre"
+      ],
+      [
+        "comer",
+        "komèr",
+        "manger"
+      ],
+      [
+        "beber",
+        "bébèr",
+        "boire"
+      ],
+      [
+        "abrir",
+        "abrir",
+        "ouvrir"
+      ],
+      [
+        "assistir",
+        "assistir",
+        "regarder / assister à"
+      ]
+    ],
+    "dialogue": [
+      [
+        "A",
+        "Você trabalha ou estuda?",
+        "",
+        "Vous travaillez ou vous étudiez ?"
+      ],
+      [
+        "B",
+        "Eu trabalho e estudo português.",
+        "",
+        "Je travaille et j’étudie le portugais."
+      ],
+      [
+        "A",
+        "Onde você mora?",
+        "",
+        "Où habitez-vous ?"
+      ],
+      [
+        "B",
+        "Moro em Paris, mas viajo muito.",
+        "Le sujet est naturellement omis.",
+        "J’habite à Paris, mais je voyage beaucoup."
+      ]
+    ],
+    "culture": "Dans la conversation, a gente remplace très souvent nós : a gente mora, a gente trabalha, a gente aprende.",
+    "exercises": [
+      {
+        "type": "choice",
+        "title": "Conjugaison",
+        "prompt": "Avec você, trabalhar devient :",
+        "options": [
+          "trabalha",
+          "trabalho",
+          "trabalhamos"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "type",
+        "title": "Présent",
+        "prompt": "Traduis : Nous étudions le portugais.",
+        "answers": [
+          "nos estudamos portugues",
+          "nós estudamos português",
+          "a gente estuda portugues",
+          "a gente estuda português"
+        ],
+        "displayAnswer": "Nós estudamos português. / A gente estuda português."
+      },
+      {
+        "type": "match",
+        "title": "Verbes",
+        "prompt": "Associe.",
+        "pairs": [
+          [
+            "morar",
+            "habiter"
+          ],
+          [
+            "beber",
+            "boire"
+          ],
+          [
+            "abrir",
+            "ouvrir"
+          ]
+        ]
+      },
+      {
+        "type": "type",
+        "title": "Négation",
+        "prompt": "Traduis : Je ne travaille pas aujourd’hui.",
+        "answers": [
+          "eu nao trabalho hoje",
+          "eu não trabalho hoje",
+          "nao trabalho hoje",
+          "não trabalho hoje"
+        ],
+        "displayAnswer": "Eu não trabalho hoje."
+      },
+      {
+        "type": "free",
+        "title": "Routine simple",
+        "prompt": "Écris 7 phrases sur ta semaine avec au moins deux verbes en -ar, deux en -er et deux en -ir."
+      }
+    ]
+  },
+  {
+    "title": "Âge, chiffres et coordonnées",
+    "level": "A1.2",
+    "focus": "Ter, nombres, âge et coordonnées",
+    "summary": "Dire son âge, comprendre les nombres et donner des informations pratiques comme un numéro de téléphone.",
+    "alphabet": "Dans três et dez, la consonne finale varie selon l’accent. Pour un numéro, on énonce souvent les chiffres un par un.",
+    "grammar": [
+      "Ter : eu tenho, você tem, nós temos, vocês têm.",
+      "L’âge se construit avec ter : tenho trinta anos.",
+      "À l’oral, tem signifie aussi souvent « il y a » : tem um mercado aqui.",
+      "Les nombres composés utilisent e : vinte e três, trinta e cinco, cento e dois."
+    ],
+    "vocab": [
+      [
+        "zero",
+        "zérou",
+        "zéro"
+      ],
+      [
+        "dez",
+        "dèz",
+        "dix"
+      ],
+      [
+        "vinte",
+        "vintchi",
+        "vingt"
+      ],
+      [
+        "trinta",
+        "trinta",
+        "trente"
+      ],
+      [
+        "cem / cento",
+        "séïng / sentou",
+        "cent / cent dans un nombre composé"
+      ],
+      [
+        "ter",
+        "tèr",
+        "avoir"
+      ],
+      [
+        "quantos anos?",
+        "kouantous anous",
+        "quel âge ?"
+      ],
+      [
+        "número de telefone",
+        "nouméro dji téléfoni",
+        "numéro de téléphone"
+      ]
+    ],
+    "dialogue": [
+      [
+        "A",
+        "Quantos anos você tem?",
+        "",
+        "Quel âge avez-vous ?"
+      ],
+      [
+        "B",
+        "Tenho trinta anos.",
+        "",
+        "J’ai trente ans."
+      ],
+      [
+        "A",
+        "Qual é o seu número de telefone?",
+        "",
+        "Quel est votre numéro de téléphone ?"
+      ],
+      [
+        "B",
+        "É onze, nove oito...",
+        "11 est aussi l’indicatif de São Paulo.",
+        "C’est onze, neuf huit..."
+      ]
+    ],
+    "culture": "Les numéros brésiliens incluent un indicatif régional : 11 pour São Paulo, 21 pour Rio, 71 pour Salvador.",
+    "exercises": [
+      {
+        "type": "choice",
+        "title": "Âge",
+        "prompt": "Pour dire « j’ai 30 ans », on emploie :",
+        "options": [
+          "tenho",
+          "sou",
+          "estou"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "type",
+        "title": "Nombre",
+        "prompt": "Écris 35 en portugais.",
+        "answers": [
+          "trinta e cinco"
+        ],
+        "displayAnswer": "trinta e cinco"
+      },
+      {
+        "type": "match",
+        "title": "Nombres",
+        "prompt": "Associe.",
+        "pairs": [
+          [
+            "dez",
+            "10"
+          ],
+          [
+            "vinte",
+            "20"
+          ],
+          [
+            "cem",
+            "100"
+          ]
+        ]
+      },
+      {
+        "type": "type",
+        "title": "Question",
+        "prompt": "Traduis : Quel âge avez-vous ?",
+        "answers": [
+          "quantos anos voce tem",
+          "quantos anos você tem"
+        ],
+        "displayAnswer": "Quantos anos você tem?"
+      },
+      {
+        "type": "free",
+        "title": "Coordonnées",
+        "prompt": "Présente un profil fictif : nom, âge, ville, numéro et deux choses qu’il ou elle possède."
+      }
+    ]
+  },
+  {
+    "title": "Famille et possessifs",
+    "level": "A1.2",
+    "focus": "Possessifs, famille et descriptions",
+    "summary": "Parler de ses proches et employer les possessifs avec moins d’ambiguïté.",
+    "alphabet": "Meu se rapproche de « méou ». Minha contient nh. Le possessif s’accorde avec l’objet possédé.",
+    "grammar": [
+      "Possessifs : meu/minha/meus/minhas ; seu/sua/seus/suas ; nosso/nossa.",
+      "Le possessif s’accorde avec le nom : meu irmão, minha irmã.",
+      "Dele/dela évite l’ambiguïté de seu/sua : o nome dela = son nom à elle.",
+      "L’article devant le possessif est fréquent mais pas toujours obligatoire."
+    ],
+    "vocab": [
+      [
+        "minha mãe",
+        "minya maï",
+        "ma mère"
+      ],
+      [
+        "meu pai",
+        "méou paï",
+        "mon père"
+      ],
+      [
+        "irmão / irmã",
+        "irma-on / irman",
+        "frère / sœur"
+      ],
+      [
+        "filho / filha",
+        "filiou / filia",
+        "fils / fille"
+      ],
+      [
+        "marido",
+        "maridou",
+        "mari"
+      ],
+      [
+        "esposa",
+        "espôza",
+        "épouse"
+      ],
+      [
+        "amigo / amiga",
+        "amigou / amiga",
+        "ami / amie"
+      ],
+      [
+        "o nome dela",
+        "ou nomi déla",
+        "son nom à elle"
+      ]
+    ],
+    "dialogue": [
+      [
+        "A",
+        "Quem é essa pessoa?",
+        "",
+        "Qui est cette personne ?"
+      ],
+      [
+        "B",
+        "É a minha irmã. O nome dela é Júlia.",
+        "",
+        "C’est ma sœur. Elle s’appelle Júlia."
+      ],
+      [
+        "A",
+        "Ela mora com você?",
+        "",
+        "Elle habite avec vous ?"
+      ],
+      [
+        "B",
+        "Não. Ela mora com o marido dela.",
+        "",
+        "Non. Elle habite avec son mari."
+      ]
+    ],
+    "culture": "Les mots tia et tio peuvent aussi désigner affectueusement des adultes proches de la famille.",
+    "exercises": [
+      {
+        "type": "choice",
+        "title": "Accord",
+        "prompt": "Quel possessif convient devant « irmã » ?",
+        "options": [
+          "minha",
+          "meu",
+          "meus"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "type",
+        "title": "Possession",
+        "prompt": "Traduis : le nom de ma mère.",
+        "answers": [
+          "o nome da minha mae",
+          "o nome da minha mãe",
+          "nome da minha mae",
+          "nome da minha mãe"
+        ],
+        "displayAnswer": "o nome da minha mãe"
+      },
+      {
+        "type": "match",
+        "title": "Famille",
+        "prompt": "Associe.",
+        "pairs": [
+          [
+            "irmão",
+            "frère"
+          ],
+          [
+            "filha",
+            "fille"
+          ],
+          [
+            "esposa",
+            "épouse"
+          ]
+        ]
+      },
+      {
+        "type": "type",
+        "title": "Désambiguïsation",
+        "prompt": "Traduis : son mari à elle.",
+        "answers": [
+          "o marido dela",
+          "marido dela"
+        ],
+        "displayAnswer": "o marido dela"
+      },
+      {
+        "type": "free",
+        "title": "Arbre relationnel",
+        "prompt": "Décris cinq personnes réelles ou fictives avec meu/minha, dele/dela et quatre adjectifs."
+      }
+    ]
+  },
+  {
+    "title": "Heure et routine quotidienne",
+    "level": "A1.2",
+    "focus": "Heure, routine et verbes pronominaux",
+    "summary": "Demander l’heure, parler de sa journée habituelle et employer quelques verbes pronominaux.",
+    "alphabet": "Les heures se construisent avec ser : é uma hora, são duas horas. Manhã porte une nasalité finale.",
+    "grammar": [
+      "Que horas são? É uma hora. São oito horas.",
+      "Verbes pronominaux : eu me levanto, você se levanta, nós nos levantamos.",
+      "Marqueurs : de manhã, à tarde, à noite, todos os dias, geralmente.",
+      "À + article donne à/às : às oito horas."
+    ],
+    "vocab": [
+      [
+        "acordar",
+        "akordar",
+        "se réveiller"
+      ],
+      [
+        "levantar-se",
+        "lévantar-si",
+        "se lever"
+      ],
+      [
+        "tomar café da manhã",
+        "tomar café da magnan",
+        "prendre le petit-déjeuner"
+      ],
+      [
+        "começar",
+        "komésar",
+        "commencer"
+      ],
+      [
+        "terminar",
+        "tèrminar",
+        "terminer"
+      ],
+      [
+        "às oito horas",
+        "az oit-horas",
+        "à huit heures"
+      ],
+      [
+        "de manhã",
+        "dji magnan",
+        "le matin"
+      ],
+      [
+        "à noite",
+        "a noïtchi",
+        "le soir"
+      ]
+    ],
+    "dialogue": [
+      [
+        "A",
+        "Que horas você acorda?",
+        "",
+        "À quelle heure vous réveillez-vous ?"
+      ],
+      [
+        "B",
+        "Acordo às sete e me levanto às sete e quinze.",
+        "",
+        "Je me réveille à sept heures et je me lève à sept heures quinze."
+      ],
+      [
+        "A",
+        "Você trabalha de manhã?",
+        "",
+        "Vous travaillez le matin ?"
+      ],
+      [
+        "B",
+        "Sim, começo às nove.",
+        "",
+        "Oui, je commence à neuf heures."
+      ]
+    ],
+    "culture": "Sete e meia signifie 7 h 30. Pour 7 h 45, on dit sete e quarenta e cinco ou quinze para as oito.",
+    "exercises": [
+      {
+        "type": "choice",
+        "title": "Heure",
+        "prompt": "Comment dit-on 8 h ?",
+        "options": [
+          "são oito horas",
+          "é oito horas",
+          "tem oito horas"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "type",
+        "title": "Routine",
+        "prompt": "Traduis : Je me lève à sept heures.",
+        "answers": [
+          "eu me levanto as sete horas",
+          "eu me levanto às sete horas",
+          "me levanto as sete horas",
+          "me levanto às sete horas"
+        ],
+        "displayAnswer": "Eu me levanto às sete horas."
+      },
+      {
+        "type": "match",
+        "title": "Moments",
+        "prompt": "Associe.",
+        "pairs": [
+          [
+            "de manhã",
+            "le matin"
+          ],
+          [
+            "à tarde",
+            "l’après-midi"
+          ],
+          [
+            "à noite",
+            "le soir"
+          ]
+        ]
+      },
+      {
+        "type": "type",
+        "title": "Question",
+        "prompt": "Traduis : À quelle heure vous commencez ?",
+        "answers": [
+          "que horas voce comeca",
+          "que horas você começa",
+          "a que horas voce comeca",
+          "a que horas você começa"
+        ],
+        "displayAnswer": "A que horas você começa?"
+      },
+      {
+        "type": "free",
+        "title": "Emploi du temps",
+        "prompt": "Décris une journée complète en 8 phrases avec quatre heures précises et deux verbes pronominaux."
+      }
+    ]
+  },
+  {
+    "title": "Goûts, préférences et commande",
+    "level": "A1.3",
+    "focus": "Gostar de, préférences et commandes",
+    "summary": "Exprimer ses goûts, comparer des choix simples et commander dans un café ou un restaurant.",
+    "alphabet": "Dans gosto de, de se prononce souvent « dji ». Le r final de gostar varie selon l’accent.",
+    "grammar": [
+      "Gostar exige de : gosto de café ; gosto do café daqui.",
+      "Preferir : eu prefiro, você prefere. Querer : eu quero, você quer.",
+      "Vou querer est très naturel pour commander.",
+      "Contractions : de + o = do ; de + a = da ; em + um = num."
+    ],
+    "vocab": [
+      [
+        "gostar de",
+        "gostar dji",
+        "aimer"
+      ],
+      [
+        "preferir",
+        "préférir",
+        "préférer"
+      ],
+      [
+        "querer",
+        "kérèr",
+        "vouloir"
+      ],
+      [
+        "vou querer...",
+        "vo-u kérèr",
+        "je vais prendre..."
+      ],
+      [
+        "o cardápio",
+        "ou kardapiou",
+        "la carte / le menu"
+      ],
+      [
+        "a conta",
+        "a konta",
+        "l’addition"
+      ],
+      [
+        "sem açúcar",
+        "séïng assoukar",
+        "sans sucre"
+      ],
+      [
+        "com gelo",
+        "kong jélou",
+        "avec des glaçons"
+      ]
+    ],
+    "dialogue": [
+      [
+        "Cliente",
+        "Boa noite. Posso ver o cardápio?",
+        "Posso = est-ce que je peux.",
+        "Bonsoir. Puis-je voir la carte ?"
+      ],
+      [
+        "Garçom",
+        "Claro. O que você vai querer?",
+        "",
+        "Bien sûr. Qu’est-ce que vous allez prendre ?"
+      ],
+      [
+        "Cliente",
+        "Vou querer um suco sem açúcar.",
+        "",
+        "Je vais prendre un jus sans sucre."
+      ],
+      [
+        "Cliente",
+        "E a conta, por favor.",
+        "",
+        "Et l’addition, s’il vous plaît."
+      ]
+    ],
+    "culture": "Cardápio est très courant au Brésil ; menu existe aussi mais peut désigner une formule ou une interface.",
+    "exercises": [
+      {
+        "type": "choice",
+        "title": "Construction",
+        "prompt": "Après gostar, il faut généralement :",
+        "options": [
+          "de",
+          "a",
+          "em"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "type",
+        "title": "Goût",
+        "prompt": "Traduis : J’aime la musique brésilienne.",
+        "answers": [
+          "eu gosto de musica brasileira",
+          "eu gosto de música brasileira",
+          "gosto de musica brasileira",
+          "gosto de música brasileira"
+        ],
+        "displayAnswer": "Eu gosto de música brasileira."
+      },
+      {
+        "type": "match",
+        "title": "Restaurant",
+        "prompt": "Associe.",
+        "pairs": [
+          [
+            "o cardápio",
+            "la carte"
+          ],
+          [
+            "a conta",
+            "l’addition"
+          ],
+          [
+            "sem açúcar",
+            "sans sucre"
+          ]
+        ]
+      },
+      {
+        "type": "type",
+        "title": "Commande",
+        "prompt": "Traduis : Je vais prendre un café sans sucre.",
+        "answers": [
+          "vou querer um cafe sem acucar",
+          "vou querer um café sem açúcar"
+        ],
+        "displayAnswer": "Vou querer um café sem açúcar."
+      },
+      {
+        "type": "free",
+        "title": "Jeu de rôle",
+        "prompt": "Commande : salue, demande la carte, choisis une boisson et un plat, modifie un ingrédient et demande l’addition."
+      }
+    ]
+  },
+  {
+    "title": "Déplacements et directions",
+    "level": "A1.3",
+    "focus": "Ir, vir, directions et contractions",
+    "summary": "Se repérer, demander un chemin, parler des transports et réviser les contractions courantes.",
+    "alphabet": "Dans ônibus, la première voyelle est accentuée. Avenida se prononce souvent avec dji dans la syllabe di.",
+    "grammar": [
+      "Ir : vou, vai, vamos, vão. Vir : venho, vem, vimos, vêm.",
+      "Destination : ir a + article → ao/à. Ir para est aussi très courant.",
+      "Localisation : em + o/a → no/na ; em + os/as → nos/nas.",
+      "Directions : à direita, à esquerda, em frente, perto de, longe de."
+    ],
+    "vocab": [
+      [
+        "ir",
+        "ir",
+        "aller"
+      ],
+      [
+        "vir",
+        "vir",
+        "venir"
+      ],
+      [
+        "onde fica...?",
+        "ondji fika",
+        "où se trouve... ?"
+      ],
+      [
+        "à direita",
+        "a djireïta",
+        "à droite"
+      ],
+      [
+        "à esquerda",
+        "a eskèrda",
+        "à gauche"
+      ],
+      [
+        "em frente",
+        "éïng frentchi",
+        "en face / tout droit"
+      ],
+      [
+        "perto de",
+        "pèrtou dji",
+        "près de"
+      ],
+      [
+        "de ônibus",
+        "dji onibous",
+        "en bus"
+      ]
+    ],
+    "dialogue": [
+      [
+        "A",
+        "Com licença, onde fica o metrô?",
+        "",
+        "Excusez-moi, où se trouve le métro ?"
+      ],
+      [
+        "B",
+        "Fica em frente ao banco, à direita.",
+        "ao = a + o.",
+        "Il se trouve en face de la banque, à droite."
+      ],
+      [
+        "A",
+        "É longe daqui?",
+        "",
+        "C’est loin d’ici ?"
+      ],
+      [
+        "B",
+        "Não. Dá para ir a pé.",
+        "Dá para = on peut.",
+        "Non. On peut y aller à pied."
+      ]
+    ],
+    "culture": "Com licença sert à attirer l’attention ou à passer. Dá para...? est très productif à l’oral.",
+    "exercises": [
+      {
+        "type": "choice",
+        "title": "Contraction",
+        "prompt": "em + a devient :",
+        "options": [
+          "na",
+          "da",
+          "à"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "type",
+        "title": "Localisation",
+        "prompt": "Traduis : Le café est près du métro.",
+        "answers": [
+          "o cafe fica perto do metro",
+          "o café fica perto do metrô",
+          "o cafe esta perto do metro",
+          "o café está perto do metrô"
+        ],
+        "displayAnswer": "O café fica perto do metrô."
+      },
+      {
+        "type": "match",
+        "title": "Directions",
+        "prompt": "Associe.",
+        "pairs": [
+          [
+            "à direita",
+            "à droite"
+          ],
+          [
+            "à esquerda",
+            "à gauche"
+          ],
+          [
+            "em frente",
+            "en face / tout droit"
+          ]
+        ]
+      },
+      {
+        "type": "type",
+        "title": "Déplacement",
+        "prompt": "Traduis : Nous allons en bus.",
+        "answers": [
+          "nos vamos de onibus",
+          "nós vamos de ônibus",
+          "vamos de onibus",
+          "vamos de ônibus",
+          "a gente vai de onibus",
+          "a gente vai de ônibus"
+        ],
+        "displayAnswer": "Nós vamos de ônibus. / A gente vai de ônibus."
+      },
+      {
+        "type": "free",
+        "title": "Itinéraire",
+        "prompt": "Explique un trajet en 6 étapes avec trois contractions et quatre repères de direction."
+      }
+    ]
+  },
+  {
+    "title": "Pretérito perfeito : verbes réguliers",
+    "level": "A2.0",
+    "focus": "Pretérito perfeito régulier",
+    "summary": "Raconter une action terminée dans le passé avec les formes régulières.",
+    "alphabet": "Les finales -ei, -ou et -aram doivent rester distinctes : trabalhei, trabalhou, trabalharam.",
+    "grammar": [
+      "-AR : trabalhei, trabalhou, trabalhamos, trabalharam.",
+      "-ER : comi, comeu, comemos, comeram. -IR : abri, abriu, abrimos, abriram.",
+      "Le pretérito perfeito raconte un événement achevé.",
+      "Marqueurs : ontem, anteontem, semana passada, no ano passado."
+    ],
+    "vocab": [
+      [
+        "ontem",
+        "ontéïng",
+        "hier"
+      ],
+      [
+        "anteontem",
+        "antchi-ontéïng",
+        "avant-hier"
+      ],
+      [
+        "semana passada",
+        "sémana passada",
+        "la semaine dernière"
+      ],
+      [
+        "trabalhei",
+        "trabalieï",
+        "j’ai travaillé"
+      ],
+      [
+        "estudei",
+        "estoudeï",
+        "j’ai étudié"
+      ],
+      [
+        "comi",
+        "komi",
+        "j’ai mangé"
+      ],
+      [
+        "bebeu",
+        "bébéou",
+        "il/elle a bu"
+      ],
+      [
+        "abriram",
+        "abrirang",
+        "ils/elles ont ouvert"
+      ]
+    ],
+    "dialogue": [
+      [
+        "A",
+        "O que você fez ontem?",
+        "Fez sera repris ensuite.",
+        "Qu’est-ce que vous avez fait hier ?"
+      ],
+      [
+        "B",
+        "Trabalhei de manhã e estudei à noite.",
+        "",
+        "J’ai travaillé le matin et étudié le soir."
+      ],
+      [
+        "A",
+        "Você almoçou em casa?",
+        "",
+        "Vous avez déjeuné à la maison ?"
+      ],
+      [
+        "B",
+        "Não. Comi num restaurante perto do trabalho.",
+        "num = em + um.",
+        "Non. J’ai mangé dans un restaurant près du travail."
+      ]
+    ],
+    "culture": "Le pretérito perfeito correspond très souvent au passé composé français dans un récit oral.",
+    "exercises": [
+      {
+        "type": "choice",
+        "title": "Temps",
+        "prompt": "Quel marqueur appelle un passé terminé ?",
+        "options": [
+          "ontem",
+          "todos os dias",
+          "agora"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "type",
+        "title": "Passé",
+        "prompt": "Traduis : J’ai travaillé hier.",
+        "answers": [
+          "eu trabalhei ontem",
+          "trabalhei ontem"
+        ],
+        "displayAnswer": "Trabalhei ontem."
+      },
+      {
+        "type": "match",
+        "title": "Formes",
+        "prompt": "Associe.",
+        "pairs": [
+          [
+            "estudei",
+            "j’ai étudié"
+          ],
+          [
+            "comeu",
+            "il/elle a mangé"
+          ],
+          [
+            "abriram",
+            "ils/elles ont ouvert"
+          ]
+        ]
+      },
+      {
+        "type": "type",
+        "title": "Transformation",
+        "prompt": "Mets au passé : Eu trabalho de manhã.",
+        "answers": [
+          "eu trabalhei de manha",
+          "eu trabalhei de manhã",
+          "trabalhei de manha",
+          "trabalhei de manhã"
+        ],
+        "displayAnswer": "Eu trabalhei de manhã."
+      },
+      {
+        "type": "free",
+        "title": "Journal d’hier",
+        "prompt": "Raconte ta journée d’hier en 8 phrases avec cinq verbes réguliers différents."
+      }
+    ]
+  },
+  {
+    "title": "Pretérito perfeito : verbes irréguliers",
+    "level": "A2.0",
+    "focus": "Passé irrégulier : ser/ir, ter, fazer, dizer, ver",
+    "summary": "Consolider le récit au passé avec les verbes les plus fréquents : ser, ir, ter, fazer, dizer et ver.",
+    "alphabet": "Foi peut venir de ser ou de ir. Le contexte tranche : foi ótimo ; foi ao cinema.",
+    "grammar": [
+      "Ser/ir : fui, foi, fomos, foram.",
+      "Ter : tive, teve, tivemos, tiveram. Fazer : fiz, fez, fizemos, fizeram.",
+      "Dizer : disse, dissemos, disseram. Ver : vi, viu, vimos, viram.",
+      "Le genre du sujet ne change pas la forme : ela foi, ele foi."
+    ],
+    "vocab": [
+      [
+        "fui",
+        "foui",
+        "je suis allé(e) / j’ai été"
+      ],
+      [
+        "foi",
+        "foï",
+        "il/elle est allé(e) / a été"
+      ],
+      [
+        "tive",
+        "tchivi",
+        "j’ai eu"
+      ],
+      [
+        "fiz",
+        "fiz",
+        "j’ai fait"
+      ],
+      [
+        "disse",
+        "dissi",
+        "j’ai dit / il a dit"
+      ],
+      [
+        "vi",
+        "vi",
+        "j’ai vu"
+      ],
+      [
+        "aconteceu",
+        "akontéséou",
+        "c’est arrivé"
+      ],
+      [
+        "depois",
+        "dépoïs",
+        "ensuite"
+      ]
+    ],
+    "dialogue": [
+      [
+        "A",
+        "Como foi o fim de semana?",
+        "",
+        "Comment s’est passé le week-end ?"
+      ],
+      [
+        "B",
+        "Foi ótimo. Fui a uma exposição e vi meus amigos.",
+        "",
+        "C’était super. Je suis allée à une exposition et j’ai vu mes amis."
+      ],
+      [
+        "A",
+        "Você fez alguma coisa no domingo?",
+        "",
+        "Vous avez fait quelque chose dimanche ?"
+      ],
+      [
+        "B",
+        "Fiz um almoço em casa e depois tive uma reunião.",
+        "",
+        "J’ai préparé un déjeuner puis j’ai eu une réunion."
+      ]
+    ],
+    "culture": "Como foi...? est une question courante pour parler d’une réunion, d’un voyage ou d’un week-end.",
+    "exercises": [
+      {
+        "type": "choice",
+        "title": "Sens",
+        "prompt": "Dans « fui ao cinema », fui vient de :",
+        "options": [
+          "ir",
+          "ser uniquement",
+          "ter"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "type",
+        "title": "Récit",
+        "prompt": "Traduis : J’ai vu mes amis.",
+        "answers": [
+          "eu vi meus amigos",
+          "vi meus amigos",
+          "eu vi os meus amigos",
+          "vi os meus amigos"
+        ],
+        "displayAnswer": "Vi meus amigos."
+      },
+      {
+        "type": "match",
+        "title": "Irréguliers",
+        "prompt": "Associe.",
+        "pairs": [
+          [
+            "fiz",
+            "j’ai fait"
+          ],
+          [
+            "tive",
+            "j’ai eu"
+          ],
+          [
+            "disse",
+            "j’ai dit"
+          ]
+        ]
+      },
+      {
+        "type": "type",
+        "title": "Transformation",
+        "prompt": "Mets au passé : Eu faço o jantar.",
+        "answers": [
+          "eu fiz o jantar",
+          "fiz o jantar"
+        ],
+        "displayAnswer": "Eu fiz o jantar."
+      },
+      {
+        "type": "free",
+        "title": "Week-end",
+        "prompt": "Raconte un week-end réel ou inventé avec fui, fiz, tive, vi et disse."
+      }
+    ]
+  },
+  {
+    "title": "Imperfeito : habitudes et descriptions",
+    "level": "A2.1",
+    "focus": "Imparfait : habitudes et descriptions",
+    "summary": "Décrire une situation passée, évoquer des habitudes et poser un arrière-plan narratif.",
+    "alphabet": "Les terminaisons -ava et -ia sont régulières et très audibles : morava, estudava, comia, fazia.",
+    "grammar": [
+      "Exemples en -ar : eu morava, você morava, nós morávamos, eles moravam.",
+      "Exemples en -er/-ir : eu comia, você abria, nós fazíamos, eles tinham.",
+      "L’imperfeito décrit une habitude, un état ou un arrière-plan.",
+      "Marqueurs : quando eu era criança, naquela época, sempre, geralmente."
+    ],
+    "vocab": [
+      [
+        "quando eu era criança",
+        "kouandou éou éra kriansa",
+        "quand j’étais enfant"
+      ],
+      [
+        "naquela época",
+        "nakéla époka",
+        "à cette époque"
+      ],
+      [
+        "morava",
+        "morava",
+        "j’habitais"
+      ],
+      [
+        "estudava",
+        "estoudava",
+        "j’étudiais"
+      ],
+      [
+        "brincava",
+        "brinkava",
+        "je jouais"
+      ],
+      [
+        "tinha",
+        "tinya",
+        "j’avais"
+      ],
+      [
+        "era",
+        "éra",
+        "j’étais / c’était"
+      ],
+      [
+        "sempre",
+        "séïngpri",
+        "toujours"
+      ]
+    ],
+    "dialogue": [
+      [
+        "A",
+        "Onde você morava quando era criança?",
+        "",
+        "Où habitiez-vous enfant ?"
+      ],
+      [
+        "B",
+        "Morava numa cidade pequena perto do mar.",
+        "",
+        "J’habitais dans une petite ville près de la mer."
+      ],
+      [
+        "A",
+        "O que você fazia depois da escola?",
+        "",
+        "Que faisiez-vous après l’école ?"
+      ],
+      [
+        "B",
+        "Brincava com meus amigos e lia muito.",
+        "",
+        "Je jouais avec mes amis et je lisais beaucoup."
+      ]
+    ],
+    "culture": "Pour raconter l’enfance, l’imperfeito crée un cadre vivant avant d’introduire des événements précis.",
+    "exercises": [
+      {
+        "type": "choice",
+        "title": "Valeur",
+        "prompt": "Quel temps décrit une habitude passée ?",
+        "options": [
+          "imperfeito",
+          "présent",
+          "futur proche"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "type",
+        "title": "Habitude",
+        "prompt": "Traduis : J’habitais près de la mer.",
+        "answers": [
+          "eu morava perto do mar",
+          "morava perto do mar"
+        ],
+        "displayAnswer": "Morava perto do mar."
+      },
+      {
+        "type": "match",
+        "title": "Formes",
+        "prompt": "Associe.",
+        "pairs": [
+          [
+            "era",
+            "j’étais / c’était"
+          ],
+          [
+            "tinha",
+            "j’avais"
+          ],
+          [
+            "brincava",
+            "je jouais"
+          ]
+        ]
+      },
+      {
+        "type": "type",
+        "title": "Transformation",
+        "prompt": "Mets à l’imparfait : Eu estudo muito.",
+        "answers": [
+          "eu estudava muito",
+          "estudava muito"
+        ],
+        "displayAnswer": "Eu estudava muito."
+      },
+      {
+        "type": "free",
+        "title": "Souvenir",
+        "prompt": "Décris ton enfance ou une époque fictive en 8 phrases avec era, tinha et trois habitudes."
+      }
+    ]
+  },
+  {
+    "title": "Projets et futur proche",
+    "level": "A2.1",
+    "focus": "Futur proche, projets et invitations",
+    "summary": "Parler de projets déjà envisagés, proposer une activité et accepter ou refuser.",
+    "alphabet": "Vou + infinitif est la forme quotidienne du futur. Le futur simple existe, mais il est moins nécessaire à ce stade.",
+    "grammar": [
+      "Futur proche : ir au présent + infinitif : vou viajar, vamos sair.",
+      "Invitation : Você quer...? / Vamos...? / Que tal...?",
+      "Accepter : claro, combinado, pode ser. Refuser : não posso, talvez outra hora.",
+      "Marqueurs : hoje à noite, amanhã, no fim de semana, mês que vem."
+    ],
+    "vocab": [
+      [
+        "vou viajar",
+        "vo-u viaj-ar",
+        "je vais voyager"
+      ],
+      [
+        "vamos sair",
+        "vamous sair",
+        "nous allons sortir"
+      ],
+      [
+        "que tal...?",
+        "ké tal",
+        "et si... ?"
+      ],
+      [
+        "pode ser",
+        "podji sèr",
+        "ça me va"
+      ],
+      [
+        "combinado",
+        "kombinadou",
+        "d’accord / convenu"
+      ],
+      [
+        "talvez",
+        "talvèz",
+        "peut-être"
+      ],
+      [
+        "amanhã à noite",
+        "amagnan a noïtchi",
+        "demain soir"
+      ],
+      [
+        "mês que vem",
+        "mèz ki véïng",
+        "le mois prochain"
+      ]
+    ],
+    "dialogue": [
+      [
+        "A",
+        "O que você vai fazer amanhã?",
+        "",
+        "Qu’allez-vous faire demain ?"
+      ],
+      [
+        "B",
+        "Vou trabalhar e depois vou encontrar uns amigos.",
+        "",
+        "Je vais travailler puis retrouver des amis."
+      ],
+      [
+        "A",
+        "Que tal jantar fora?",
+        "",
+        "Et si on dînait dehors ?"
+      ],
+      [
+        "B",
+        "Pode ser. Às oito?",
+        "",
+        "Ça me va. À huit heures ?"
+      ]
+    ],
+    "culture": "Que tal + infinitif ou nom est une manière souple de proposer : Que tal sair? Que tal um café?",
+    "exercises": [
+      {
+        "type": "choice",
+        "title": "Structure",
+        "prompt": "Quel infinitif complète « vou » pour dire je vais voyager ?",
+        "options": [
+          "viajar",
+          "viajo",
+          "viajei"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "type",
+        "title": "Projet",
+        "prompt": "Traduis : Nous allons sortir ce soir.",
+        "answers": [
+          "nos vamos sair hoje a noite",
+          "nós vamos sair hoje à noite",
+          "vamos sair hoje a noite",
+          "vamos sair hoje à noite",
+          "a gente vai sair hoje a noite",
+          "a gente vai sair hoje à noite"
+        ],
+        "displayAnswer": "Vamos sair hoje à noite."
+      },
+      {
+        "type": "match",
+        "title": "Réactions",
+        "prompt": "Associe.",
+        "pairs": [
+          [
+            "pode ser",
+            "ça me va"
+          ],
+          [
+            "combinado",
+            "convenu"
+          ],
+          [
+            "talvez outra hora",
+            "peut-être une autre fois"
+          ]
+        ]
+      },
+      {
+        "type": "type",
+        "title": "Invitation",
+        "prompt": "Traduis : Et si on prenait un café ?",
+        "answers": [
+          "que tal tomar um cafe",
+          "que tal tomar um café",
+          "que tal um cafe",
+          "que tal um café"
+        ],
+        "displayAnswer": "Que tal tomar um café?"
+      },
+      {
+        "type": "free",
+        "title": "Agenda",
+        "prompt": "Organise un week-end avec trois projets, une invitation, une acceptation et un refus poli."
+      }
+    ]
+  },
+  {
+    "title": "Possibilité, obligation et besoin",
+    "level": "A2.1",
+    "focus": "Pouvoir, devoir, besoin et permission",
+    "summary": "Exprimer ce qu’on peut faire, ce qu’on doit faire et ce dont on a besoin.",
+    "alphabet": "Pode se prononce souvent « podji ». Preciso de + nom mais preciso + infinitif.",
+    "grammar": [
+      "Poder : posso, pode, podemos, podem.",
+      "Dever : devo, deve, devemos, devem. Il exprime obligation, conseil ou probabilité selon le contexte.",
+      "Precisar de + nom : preciso de ajuda. Precisar + infinitif : preciso sair.",
+      "Permission : Posso...? Réponse : pode / não pode."
+    ],
+    "vocab": [
+      [
+        "poder",
+        "podèr",
+        "pouvoir"
+      ],
+      [
+        "dever",
+        "dévèr",
+        "devoir"
+      ],
+      [
+        "precisar",
+        "présizar",
+        "avoir besoin"
+      ],
+      [
+        "posso entrar?",
+        "possou entrar",
+        "je peux entrer ?"
+      ],
+      [
+        "preciso de ajuda",
+        "présizou dji ajuda",
+        "j’ai besoin d’aide"
+      ],
+      [
+        "tenho que sair",
+        "tégnou ki sair",
+        "je dois partir"
+      ],
+      [
+        "não consigo",
+        "na-on konsigou",
+        "je n’y arrive pas"
+      ],
+      [
+        "é permitido",
+        "é permitidou",
+        "c’est autorisé"
+      ]
+    ],
+    "dialogue": [
+      [
+        "A",
+        "Posso usar o computador?",
+        "",
+        "Est-ce que je peux utiliser l’ordinateur ?"
+      ],
+      [
+        "B",
+        "Pode, mas você precisa terminar antes das seis.",
+        "",
+        "Oui, mais vous devez terminer avant six heures."
+      ],
+      [
+        "A",
+        "Eu tenho que enviar o arquivo hoje?",
+        "",
+        "Je dois envoyer le fichier aujourd’hui ?"
+      ],
+      [
+        "B",
+        "Sim. Se não conseguir, me avise.",
+        "La condition sera reprise au B1.",
+        "Oui. Si vous n’y arrivez pas, prévenez-moi."
+      ]
+    ],
+    "culture": "Tenho que est très courant pour « devoir ». Devo peut être plus neutre, plus formel ou exprimer une recommandation.",
+    "exercises": [
+      {
+        "type": "choice",
+        "title": "Construction",
+        "prompt": "Avec un nom, precisar demande généralement :",
+        "options": [
+          "de",
+          "a",
+          "que"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "type",
+        "title": "Besoin",
+        "prompt": "Traduis : J’ai besoin d’aide.",
+        "answers": [
+          "eu preciso de ajuda",
+          "preciso de ajuda"
+        ],
+        "displayAnswer": "Preciso de ajuda."
+      },
+      {
+        "type": "match",
+        "title": "Modalité",
+        "prompt": "Associe.",
+        "pairs": [
+          [
+            "posso",
+            "je peux"
+          ],
+          [
+            "devo",
+            "je dois / je devrais"
+          ],
+          [
+            "não consigo",
+            "je n’y arrive pas"
+          ]
+        ]
+      },
+      {
+        "type": "type",
+        "title": "Obligation",
+        "prompt": "Traduis : Nous devons partir maintenant.",
+        "answers": [
+          "nos temos que sair agora",
+          "nós temos que sair agora",
+          "temos que sair agora",
+          "a gente tem que sair agora"
+        ],
+        "displayAnswer": "Temos que sair agora."
+      },
+      {
+        "type": "free",
+        "title": "Règles",
+        "prompt": "Écris six règles ou besoins pour un cours, un logement ou un travail avec poder, dever, precisar et ter que."
+      }
+    ]
+  },
+  {
+    "title": "Comparatifs et superlatifs",
+    "level": "A2.2",
+    "focus": "Comparatifs et superlatifs",
+    "summary": "Comparer deux options, nuancer un jugement et utiliser les formes irrégulières les plus fréquentes.",
+    "alphabet": "Melhor et pior sont irréguliers. Mais et mais se ressemblent : mais = plus ; mas = mais.",
+    "grammar": [
+      "Comparatif : mais + adjectif + do que ; menos + adjectif + do que.",
+      "Égalité : tão + adjectif + quanto/como.",
+      "Irréguliers : bom → melhor ; ruim → pior ; grande → maior ; pequeno → menor.",
+      "Superlatif relatif : o mais interessante, a menos cara."
+    ],
+    "vocab": [
+      [
+        "mais caro do que",
+        "maïs karou dou ki",
+        "plus cher que"
+      ],
+      [
+        "menos longe",
+        "ménous longi",
+        "moins loin"
+      ],
+      [
+        "tão bom quanto",
+        "ta-on bong kouantou",
+        "aussi bon que"
+      ],
+      [
+        "melhor",
+        "mélior",
+        "meilleur"
+      ],
+      [
+        "pior",
+        "pior",
+        "pire"
+      ],
+      [
+        "maior",
+        "maïor",
+        "plus grand"
+      ],
+      [
+        "o mais barato",
+        "ou maïs baratou",
+        "le moins cher"
+      ],
+      [
+        "a melhor opção",
+        "a mélior opsa-on",
+        "la meilleure option"
+      ]
+    ],
+    "dialogue": [
+      [
+        "A",
+        "São Paulo é maior do que Recife?",
+        "",
+        "São Paulo est-elle plus grande que Recife ?"
+      ],
+      [
+        "B",
+        "Sim, mas Recife é menos cara e tem praias perto.",
+        "",
+        "Oui, mais Recife est moins chère et a des plages proches."
+      ],
+      [
+        "A",
+        "Qual cidade é melhor para você?",
+        "",
+        "Quelle ville est meilleure pour vous ?"
+      ],
+      [
+        "B",
+        "Depende. Para trabalhar, São Paulo; para descansar, Recife.",
+        "",
+        "Ça dépend. Pour travailler, São Paulo ; pour se reposer, Recife."
+      ]
+    ],
+    "culture": "Depende est une réponse très courante quand un choix varie selon le critère retenu.",
+    "exercises": [
+      {
+        "type": "choice",
+        "title": "Comparatif",
+        "prompt": "Comment dit-on « plus cher que » ?",
+        "options": [
+          "mais caro do que",
+          "mais que caro",
+          "muito caro de"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "type",
+        "title": "Égalité",
+        "prompt": "Traduis : aussi intéressant que.",
+        "answers": [
+          "tao interessante quanto",
+          "tão interessante quanto",
+          "tao interessante como",
+          "tão interessante como"
+        ],
+        "displayAnswer": "tão interessante quanto"
+      },
+      {
+        "type": "match",
+        "title": "Irréguliers",
+        "prompt": "Associe.",
+        "pairs": [
+          [
+            "melhor",
+            "meilleur"
+          ],
+          [
+            "pior",
+            "pire"
+          ],
+          [
+            "maior",
+            "plus grand"
+          ]
+        ]
+      },
+      {
+        "type": "type",
+        "title": "Comparaison",
+        "prompt": "Traduis : Rio est moins froide que Paris.",
+        "answers": [
+          "rio e menos frio do que paris",
+          "rio é menos frio do que paris",
+          "rio e menos fria do que paris",
+          "rio é menos fria do que paris"
+        ],
+        "displayAnswer": "Rio é menos frio do que Paris."
+      },
+      {
+        "type": "free",
+        "title": "Comparatif personnel",
+        "prompt": "Compare deux villes, deux applications ou deux marques en 8 phrases avec quatre structures différentes."
+      }
+    ]
+  },
+  {
+    "title": "Connecteurs logiques",
+    "level": "A2.2",
+    "focus": "Connecteurs et phrases plus longues",
+    "summary": "Relier les idées avec des marqueurs de cause, conséquence, opposition et organisation.",
+    "alphabet": "Porque, por que, por quê et porquê ont des fonctions différentes. À ce niveau, on sécurise surtout porque = parce que et por que = pourquoi.",
+    "grammar": [
+      "Cause : porque, como, por causa de.",
+      "Conséquence : por isso, então, portanto.",
+      "Opposition : mas, porém, apesar disso.",
+      "Addition et organisation : além disso, primeiro, depois, finalmente."
+    ],
+    "vocab": [
+      [
+        "porque",
+        "porké",
+        "parce que"
+      ],
+      [
+        "por que?",
+        "por ké",
+        "pourquoi ?"
+      ],
+      [
+        "por isso",
+        "por issou",
+        "c’est pourquoi"
+      ],
+      [
+        "então",
+        "enta-on",
+        "alors / donc"
+      ],
+      [
+        "porém",
+        "poréïng",
+        "cependant"
+      ],
+      [
+        "apesar disso",
+        "apézar dissou",
+        "malgré cela"
+      ],
+      [
+        "além disso",
+        "aléïng dissou",
+        "en plus"
+      ],
+      [
+        "finalmente",
+        "finalméntchi",
+        "finalement"
+      ]
+    ],
+    "dialogue": [
+      [
+        "A",
+        "Por que você estuda português?",
+        "",
+        "Pourquoi étudiez-vous le portugais ?"
+      ],
+      [
+        "B",
+        "Porque quero morar no Brasil. Além disso, gosto da cultura.",
+        "",
+        "Parce que je veux vivre au Brésil. En plus, j’aime la culture."
+      ],
+      [
+        "A",
+        "O curso é difícil?",
+        "",
+        "Le cours est difficile ?"
+      ],
+      [
+        "B",
+        "Às vezes. Porém, a professora explica bem, então eu continuo.",
+        "",
+        "Parfois. Cependant, la prof explique bien, donc je continue."
+      ]
+    ],
+    "culture": "Então est extrêmement fréquent et peut aussi servir à reprendre la parole : Então, vamos começar?",
+    "exercises": [
+      {
+        "type": "choice",
+        "title": "Cause",
+        "prompt": "Quel connecteur signifie « parce que » ?",
+        "options": [
+          "porque",
+          "por isso",
+          "porém"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "type",
+        "title": "Conséquence",
+        "prompt": "Traduis : Je suis fatiguée, donc je vais dormir.",
+        "answers": [
+          "estou cansada entao vou dormir",
+          "estou cansada então vou dormir",
+          "eu estou cansada por isso vou dormir",
+          "estou cansada por isso vou dormir"
+        ],
+        "displayAnswer": "Estou cansada, então vou dormir."
+      },
+      {
+        "type": "match",
+        "title": "Connecteurs",
+        "prompt": "Associe.",
+        "pairs": [
+          [
+            "por isso",
+            "c’est pourquoi"
+          ],
+          [
+            "porém",
+            "cependant"
+          ],
+          [
+            "além disso",
+            "en plus"
+          ]
+        ]
+      },
+      {
+        "type": "type",
+        "title": "Question",
+        "prompt": "Écris : Pourquoi apprenez-vous le portugais ?",
+        "answers": [
+          "por que voce aprende portugues",
+          "por que você aprende português",
+          "por que voce estuda portugues",
+          "por que você estuda português"
+        ],
+        "displayAnswer": "Por que você estuda português?"
+      },
+      {
+        "type": "free",
+        "title": "Paragraphe lié",
+        "prompt": "Écris un paragraphe de 8 phrases sur une décision. Utilise cause, conséquence, opposition et addition."
+      }
+    ]
+  },
+  {
+    "title": "Santé, symptômes et conseils",
+    "level": "A2.2",
+    "focus": "Santé, symptômes, conseils et impératif",
+    "summary": "Décrire un problème de santé simple, comprendre un conseil et employer l’impératif avec você.",
+    "alphabet": "Doer est irrégulier : dói au singulier, doem au pluriel. Dor est un nom féminin : uma dor.",
+    "grammar": [
+      "Dói + partie singulière : dói a cabeça. Doem + pluriel : doem as costas.",
+      "Estar com : estou com febre, estou com dor de garganta.",
+      "Conseil : você deve..., é melhor..., tente + infinitif.",
+      "Impératif courant avec você : tome, descanse, procure, não faça."
+    ],
+    "vocab": [
+      [
+        "estou com febre",
+        "esto-u kong fébri",
+        "j’ai de la fièvre"
+      ],
+      [
+        "dor de cabeça",
+        "dor dji kabéssa",
+        "mal de tête"
+      ],
+      [
+        "dor de garganta",
+        "dor dji garganta",
+        "mal de gorge"
+      ],
+      [
+        "as costas",
+        "as kostas",
+        "le dos"
+      ],
+      [
+        "descansar",
+        "deskansar",
+        "se reposer"
+      ],
+      [
+        "tomar remédio",
+        "tomar hémédjiou",
+        "prendre un médicament"
+      ],
+      [
+        "procurar um médico",
+        "prokourar oung médjikou",
+        "consulter un médecin"
+      ],
+      [
+        "melhoras!",
+        "mélioras",
+        "bon rétablissement !"
+      ]
+    ],
+    "dialogue": [
+      [
+        "Paciente",
+        "Não estou me sentindo bem.",
+        "",
+        "Je ne me sens pas bien."
+      ],
+      [
+        "Médica",
+        "O que você está sentindo?",
+        "",
+        "Qu’est-ce que vous ressentez ?"
+      ],
+      [
+        "Paciente",
+        "Estou com febre e dor de garganta.",
+        "",
+        "J’ai de la fièvre et mal à la gorge."
+      ],
+      [
+        "Médica",
+        "Descanse, beba água e procure ajuda se piorar.",
+        "",
+        "Reposez-vous, buvez de l’eau et consultez si ça empire."
+      ]
+    ],
+    "culture": "Dans un contexte réel, farmácia désigne aussi bien la pharmacie que certaines chaînes de parapharmacie très présentes.",
+    "exercises": [
+      {
+        "type": "choice",
+        "title": "Symptôme",
+        "prompt": "Comment dit-on « j’ai de la fièvre » ?",
+        "options": [
+          "estou com febre",
+          "sou febre",
+          "tenho febril"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "type",
+        "title": "Douleur",
+        "prompt": "Traduis : J’ai mal à la tête.",
+        "answers": [
+          "estou com dor de cabeca",
+          "estou com dor de cabeça",
+          "tenho dor de cabeca",
+          "tenho dor de cabeça"
+        ],
+        "displayAnswer": "Estou com dor de cabeça."
+      },
+      {
+        "type": "match",
+        "title": "Conseils",
+        "prompt": "Associe.",
+        "pairs": [
+          [
+            "descanse",
+            "reposez-vous"
+          ],
+          [
+            "beba água",
+            "buvez de l’eau"
+          ],
+          [
+            "procure um médico",
+            "consultez un médecin"
+          ]
+        ]
+      },
+      {
+        "type": "type",
+        "title": "Impératif négatif",
+        "prompt": "Traduis : Ne travaillez pas aujourd’hui.",
+        "answers": [
+          "nao trabalhe hoje",
+          "não trabalhe hoje"
+        ],
+        "displayAnswer": "Não trabalhe hoje."
+      },
+      {
+        "type": "free",
+        "title": "Consultation",
+        "prompt": "Joue une consultation : trois symptômes, deux questions, trois conseils et une consigne conditionnelle."
+      }
+    ]
+  },
+  {
+    "title": "Interactions au travail et en cours",
+    "level": "A2.3",
+    "focus": "Registre neutre, demandes et messages professionnels",
+    "summary": "Formuler une demande polie, clarifier un problème et organiser un échange simple.",
+    "alphabet": "Dans l’écrit professionnel brésilien, olá et bom dia sont courants. Prezado/Prezada est plus formel.",
+    "grammar": [
+      "Demande polie : Você poderia...? / Pode me enviar...?",
+      "Clarifier : Não entendi. Você pode explicar de outra forma?",
+      "Signaler : Estou com um problema... / O arquivo não abre.",
+      "Organiser : marcar uma reunião, confirmar o horário, enviar até sexta."
+    ],
+    "vocab": [
+      [
+        "o prazo",
+        "ou prazou",
+        "le délai"
+      ],
+      [
+        "a reunião",
+        "a héounia-on",
+        "la réunion"
+      ],
+      [
+        "o arquivo",
+        "ou arkivou",
+        "le fichier"
+      ],
+      [
+        "enviar",
+        "éïnviar",
+        "envoyer"
+      ],
+      [
+        "confirmar",
+        "konfirmar",
+        "confirmer"
+      ],
+      [
+        "adiar",
+        "adjiar",
+        "reporter"
+      ],
+      [
+        "estou com uma dúvida",
+        "esto-u kong ouma douvida",
+        "j’ai une question / un doute"
+      ],
+      [
+        "você poderia...?",
+        "vossé podéria",
+        "pourriez-vous... ?"
+      ]
+    ],
+    "dialogue": [
+      [
+        "Colega",
+        "Oi, você poderia me enviar o arquivo de ontem?",
+        "",
+        "Bonjour, pourriez-vous m’envoyer le fichier d’hier ?"
+      ],
+      [
+        "Você",
+        "Claro. Vou enviar agora.",
+        "",
+        "Bien sûr. Je vais l’envoyer maintenant."
+      ],
+      [
+        "Colega",
+        "E podemos adiar a reunião para as três?",
+        "",
+        "Et pouvons-nous reporter la réunion à trois heures ?"
+      ],
+      [
+        "Você",
+        "Pode ser. Vou confirmar no calendário.",
+        "",
+        "D’accord. Je vais confirmer dans le calendrier."
+      ]
+    ],
+    "culture": "Em um e-mail, abraço ou atenciosamente peuvent clôturer selon le degré de proximité. Abs est une abréviation informelle.",
+    "exercises": [
+      {
+        "type": "choice",
+        "title": "Politesse",
+        "prompt": "Quelle forme est la plus polie ?",
+        "options": [
+          "Você poderia enviar?",
+          "Envia agora.",
+          "Você envia."
+        ],
+        "answer": 0
+      },
+      {
+        "type": "type",
+        "title": "Message",
+        "prompt": "Traduis : J’ai une question sur le délai.",
+        "answers": [
+          "estou com uma duvida sobre o prazo",
+          "estou com uma dúvida sobre o prazo",
+          "tenho uma duvida sobre o prazo",
+          "tenho uma dúvida sobre o prazo"
+        ],
+        "displayAnswer": "Estou com uma dúvida sobre o prazo."
+      },
+      {
+        "type": "match",
+        "title": "Travail",
+        "prompt": "Associe.",
+        "pairs": [
+          [
+            "o prazo",
+            "le délai"
+          ],
+          [
+            "o arquivo",
+            "le fichier"
+          ],
+          [
+            "adiar",
+            "reporter"
+          ]
+        ]
+      },
+      {
+        "type": "type",
+        "title": "Demande",
+        "prompt": "Traduis : Pouvez-vous confirmer l’heure ?",
+        "answers": [
+          "voce pode confirmar o horario",
+          "você pode confirmar o horário",
+          "pode confirmar o horario",
+          "pode confirmar o horário"
+        ],
+        "displayAnswer": "Você pode confirmar o horário?"
+      },
+      {
+        "type": "free",
+        "title": "Message pro",
+        "prompt": "Rédige un message bref : contexte, problème, demande précise, délai et formule de clôture."
+      }
+    ]
+  },
+  {
+    "title": "Réserver et signaler un problème",
+    "level": "A2.3",
+    "focus": "Hôtel, transport et réclamation simple",
+    "summary": "Gérer une réservation, poser des questions pratiques et expliquer un problème concret.",
+    "alphabet": "Reserva et quarto sont très fréquents. Le qu de quarto se prononce k, tandis que quem se prononce kéïng.",
+    "grammar": [
+      "Réserver : gostaria de fazer uma reserva / quero reservar.",
+      "Vérifier : A reserva está no nome de...? Está incluído?",
+      "Problème : não está funcionando, está faltando, houve um erro.",
+      "Solution : trocar, cancelar, devolver, chamar alguém."
+    ],
+    "vocab": [
+      [
+        "fazer uma reserva",
+        "fazèr ouma hézérva",
+        "faire une réservation"
+      ],
+      [
+        "o quarto",
+        "ou kouartou",
+        "la chambre"
+      ],
+      [
+        "a diária",
+        "a djia-ria",
+        "la nuitée"
+      ],
+      [
+        "o café da manhã",
+        "ou café da magnan",
+        "le petit-déjeuner"
+      ],
+      [
+        "está incluído?",
+        "esta inklouidou",
+        "est-ce inclus ?"
+      ],
+      [
+        "não funciona",
+        "na-on founsiona",
+        "ça ne fonctionne pas"
+      ],
+      [
+        "trocar de quarto",
+        "trokar dji kouartou",
+        "changer de chambre"
+      ],
+      [
+        "o reembolso",
+        "ou héémbolsou",
+        "le remboursement"
+      ]
+    ],
+    "dialogue": [
+      [
+        "Hóspede",
+        "Boa tarde. Tenho uma reserva no nome de Petit.",
+        "",
+        "Bonjour. J’ai une réservation au nom de Petit."
+      ],
+      [
+        "Recepção",
+        "Sim. São três noites com café da manhã.",
+        "",
+        "Oui. Trois nuits avec petit-déjeuner."
+      ],
+      [
+        "Hóspede",
+        "Certo. Mas o ar-condicionado do quarto não funciona.",
+        "",
+        "D’accord. Mais la climatisation de la chambre ne fonctionne pas."
+      ],
+      [
+        "Recepção",
+        "Desculpe. Vamos mandar alguém ou trocar o quarto.",
+        "",
+        "Désolé. Nous allons envoyer quelqu’un ou changer la chambre."
+      ]
+    ],
+    "culture": "No Brasil, diária correspond au prix d’une nuit d’hôtel, souvent avec des horaires précis de check-in et check-out.",
+    "exercises": [
+      {
+        "type": "choice",
+        "title": "Hôtel",
+        "prompt": "Que signifie « diária » ?",
+        "options": [
+          "nuitée",
+          "journée de travail",
+          "billet"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "type",
+        "title": "Réclamation",
+        "prompt": "Traduis : La climatisation ne fonctionne pas.",
+        "answers": [
+          "o ar condicionado nao funciona",
+          "o ar-condicionado não funciona",
+          "o ar condicionado não funciona"
+        ],
+        "displayAnswer": "O ar-condicionado não funciona."
+      },
+      {
+        "type": "match",
+        "title": "Solutions",
+        "prompt": "Associe.",
+        "pairs": [
+          [
+            "trocar de quarto",
+            "changer de chambre"
+          ],
+          [
+            "cancelar",
+            "annuler"
+          ],
+          [
+            "reembolso",
+            "remboursement"
+          ]
+        ]
+      },
+      {
+        "type": "type",
+        "title": "Réservation",
+        "prompt": "Traduis : J’ai une réservation au nom de Petit.",
+        "answers": [
+          "tenho uma reserva no nome de petit",
+          "eu tenho uma reserva no nome de petit"
+        ],
+        "displayAnswer": "Tenho uma reserva no nome de Petit."
+      },
+      {
+        "type": "free",
+        "title": "Incident de voyage",
+        "prompt": "Joue une scène avec réservation, problème, deux précisions et une solution négociée."
+      }
+    ]
+  },
+  {
+    "title": "Perfeito et imperfeito en récit",
+    "level": "B1.0",
+    "focus": "Pretérito perfeito vs imperfeito",
+    "summary": "Choisir entre événement et arrière-plan pour raconter avec plus de précision.",
+    "alphabet": "Le contraste est sémantique : l’imperfeito installe le décor ou l’habitude ; le perfeito fait avancer les événements.",
+    "grammar": [
+      "Imperfeito : décor, état, durée non bornée, répétition.",
+      "Perfeito : événement achevé, changement, succession d’actions.",
+      "Structure fréquente : eu estava + gérondif quando + perfeito.",
+      "Pendant que = enquanto ; soudain = de repente."
+    ],
+    "vocab": [
+      [
+        "enquanto",
+        "éïnkouantou",
+        "pendant que"
+      ],
+      [
+        "de repente",
+        "dji hépéntchi",
+        "soudain"
+      ],
+      [
+        "estava chovendo",
+        "estava chovèndou",
+        "il pleuvait"
+      ],
+      [
+        "aconteceu",
+        "akontéséou",
+        "c’est arrivé"
+      ],
+      [
+        "percebi",
+        "pérsébi",
+        "j’ai remarqué"
+      ],
+      [
+        "decidi",
+        "désidji",
+        "j’ai décidé"
+      ],
+      [
+        "naquele momento",
+        "nakéli moméntou",
+        "à ce moment-là"
+      ],
+      [
+        "por fim",
+        "por fïng",
+        "finalement"
+      ]
+    ],
+    "dialogue": [
+      [
+        "A",
+        "O que aconteceu ontem?",
+        "",
+        "Qu’est-ce qui s’est passé hier ?"
+      ],
+      [
+        "B",
+        "Eu voltava para casa quando começou a chover.",
+        "",
+        "Je rentrais chez moi quand il a commencé à pleuvoir."
+      ],
+      [
+        "A",
+        "Você estava a pé?",
+        "",
+        "Vous étiez à pied ?"
+      ],
+      [
+        "B",
+        "Sim. De repente, vi um táxi e decidi parar.",
+        "",
+        "Oui. Soudain, j’ai vu un taxi et décidé de l’arrêter."
+      ]
+    ],
+    "culture": "Dans un récit, le pretérito perfeito fait avancer les événements ; l’imperfeito pose souvent le décor ou la répétition.",
+    "exercises": [
+      {
+        "type": "choice",
+        "title": "Contraste",
+        "prompt": "Dans « eu dormia quando o telefone tocou », quel verbe fait avancer l’action ?",
+        "options": [
+          "tocou",
+          "dormia",
+          "les deux de la même manière"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "type",
+        "title": "Récit",
+        "prompt": "Traduis : Je travaillais quand elle a appelé.",
+        "answers": [
+          "eu trabalhava quando ela ligou",
+          "trabalhava quando ela ligou"
+        ],
+        "displayAnswer": "Eu trabalhava quando ela ligou."
+      },
+      {
+        "type": "match",
+        "title": "Fonctions",
+        "prompt": "Associe.",
+        "pairs": [
+          [
+            "morava",
+            "arrière-plan / habitude"
+          ],
+          [
+            "chegou",
+            "événement achevé"
+          ],
+          [
+            "de repente",
+            "rupture dans le récit"
+          ]
+        ]
+      },
+      {
+        "type": "type",
+        "title": "Choix du temps",
+        "prompt": "Complète : Ontem, eu ___ cansada, então fui dormir cedo. (estar)",
+        "answers": [
+          "estava"
+        ],
+        "displayAnswer": "estava"
+      },
+      {
+        "type": "free",
+        "title": "Micro-récit",
+        "prompt": "Raconte un incident en 10 phrases avec quatre imperfeitos, quatre perfeitos et deux connecteurs temporels."
+      }
+    ]
+  },
+  {
+    "title": "Ter + participe",
+    "level": "B1.0",
+    "focus": "Ter + participe : action répétée ou continue",
+    "summary": "Employer tenho feito / tenho estudado pour parler d’une action répétée ou qui se prolonge jusqu’au présent.",
+    "alphabet": "Tenho estudado indique généralement une activité répétée ou continue jusqu’au présent, pas une action unique terminée.",
+    "grammar": [
+      "Structure : ter au présent + participe : tenho trabalhado, tem mudado.",
+      "Valeur fréquente : répétition récente ou processus continu.",
+      "Action unique achevée : use le pretérito perfeito simple : estudei ontem.",
+      "Participe régulier : -ado pour -ar ; -ido pour -er/-ir."
+    ],
+    "vocab": [
+      [
+        "tenho estudado",
+        "tégnou estoudadou",
+        "j’étudie régulièrement ces derniers temps"
+      ],
+      [
+        "tem mudado",
+        "téïng moudadou",
+        "cela change progressivement"
+      ],
+      [
+        "ultimamente",
+        "oultchimaméntchi",
+        "dernièrement"
+      ],
+      [
+        "nos últimos meses",
+        "nous oultimous mézis",
+        "ces derniers mois"
+      ],
+      [
+        "com frequência",
+        "kong frékwénsia",
+        "fréquemment"
+      ],
+      [
+        "uma vez",
+        "ouma véz",
+        "une fois"
+      ],
+      [
+        "continuar",
+        "kontchinooar",
+        "continuer"
+      ],
+      [
+        "melhorar",
+        "méliorar",
+        "s’améliorer"
+      ]
+    ],
+    "dialogue": [
+      [
+        "A",
+        "Você tem usado português no trabalho?",
+        "",
+        "Utilisez-vous le portugais au travail ces derniers temps ?"
+      ],
+      [
+        "B",
+        "Sim, tenho falado com clientes brasileiros toda semana.",
+        "",
+        "Oui, je parle avec des clients brésiliens chaque semaine."
+      ],
+      [
+        "A",
+        "E ontem?",
+        "",
+        "Et hier ?"
+      ],
+      [
+        "B",
+        "Ontem falei com uma equipe de São Paulo.",
+        "",
+        "Hier, j’ai parlé avec une équipe de São Paulo."
+      ]
+    ],
+    "culture": "Le composé portugais n’est pas l’équivalent mécanique de « j’ai fait ». Pour une occurrence unique, le simple est normalement attendu.",
+    "exercises": [
+      {
+        "type": "choice",
+        "title": "Valeur",
+        "prompt": "« Tenho lido muito ultimamente » exprime surtout :",
+        "options": [
+          "une activité répétée récente",
+          "une lecture unique hier",
+          "un projet futur"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "type",
+        "title": "Composé",
+        "prompt": "Traduis : Ces derniers temps, je travaille beaucoup.",
+        "answers": [
+          "ultimamente tenho trabalhado muito",
+          "tenho trabalhado muito ultimamente"
+        ],
+        "displayAnswer": "Ultimamente, tenho trabalhado muito."
+      },
+      {
+        "type": "match",
+        "title": "Contraste",
+        "prompt": "Associe.",
+        "pairs": [
+          [
+            "estudei ontem",
+            "action unique achevée"
+          ],
+          [
+            "tenho estudado muito",
+            "activité répétée jusqu’au présent"
+          ],
+          [
+            "vou estudar amanhã",
+            "projet futur"
+          ]
+        ]
+      },
+      {
+        "type": "type",
+        "title": "Participe",
+        "prompt": "Donne le participe de aprender.",
+        "answers": [
+          "aprendido"
+        ],
+        "displayAnswer": "aprendido"
+      },
+      {
+        "type": "free",
+        "title": "Bilan récent",
+        "prompt": "Décris ce que tu as fait régulièrement ces dernières semaines, puis cite trois actions uniques avec le passé simple."
+      }
+    ]
+  },
+  {
+    "title": "Pronoms relatifs",
+    "level": "B1.0",
+    "focus": "Pronoms relatifs que, quem, onde",
+    "summary": "Relier deux idées avec que, quem et onde, en gardant la bonne préposition.",
+    "alphabet": "Que est le relatif le plus polyvalent. Quem désigne des personnes et apparaît souvent après une préposition.",
+    "grammar": [
+      "Que remplace une personne ou une chose : o livro que comprei.",
+      "Quem vise une personne, souvent après com, para, de : a pessoa com quem trabalho.",
+      "Onde remplace un lieu : a cidade onde moro.",
+      "La préposition exigée par le verbe reste présente : o assunto de que falamos."
+    ],
+    "vocab": [
+      [
+        "a pessoa que...",
+        "a pessôa ki",
+        "la personne qui / que..."
+      ],
+      [
+        "com quem",
+        "kong kéïng",
+        "avec qui"
+      ],
+      [
+        "o lugar onde",
+        "ou lougar ondji",
+        "l’endroit où"
+      ],
+      [
+        "o livro que comprei",
+        "ou livrou ki kompreï",
+        "le livre que j’ai acheté"
+      ],
+      [
+        "o assunto de que falamos",
+        "ou assountou dji ki falamous",
+        "le sujet dont nous avons parlé"
+      ],
+      [
+        "a empresa para a qual",
+        "a empréza para a koual",
+        "l’entreprise pour laquelle"
+      ],
+      [
+        "relacionar",
+        "hélasionar",
+        "relier"
+      ],
+      [
+        "evitar repetição",
+        "évitar hépétisa-on",
+        "éviter la répétition"
+      ]
+    ],
+    "dialogue": [
+      [
+        "A",
+        "Quem é a mulher que apresentou o projeto?",
+        "",
+        "Qui est la femme qui a présenté le projet ?"
+      ],
+      [
+        "B",
+        "É a consultora com quem eu trabalho.",
+        "",
+        "C’est la consultante avec qui je travaille."
+      ],
+      [
+        "A",
+        "E onde fica a empresa?",
+        "",
+        "Et où se trouve l’entreprise ?"
+      ],
+      [
+        "B",
+        "Fica no bairro onde eu morava antes.",
+        "",
+        "Elle se trouve dans le quartier où j’habitais avant."
+      ]
+    ],
+    "culture": "Dans l’oral spontané, que est parfois étendu à des contextes où la norme écrite préfère une préposition plus explicite.",
+    "exercises": [
+      {
+        "type": "choice",
+        "title": "Relatif",
+        "prompt": "Pour un lieu, le pronom relatif le plus direct est :",
+        "options": [
+          "onde",
+          "quem",
+          "cujo"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "type",
+        "title": "Fusion",
+        "prompt": "Fusionne : É uma cidade. Eu moro nessa cidade.",
+        "answers": [
+          "e uma cidade onde eu moro",
+          "é uma cidade onde eu moro"
+        ],
+        "displayAnswer": "É uma cidade onde eu moro."
+      },
+      {
+        "type": "match",
+        "title": "Relatifs",
+        "prompt": "Associe.",
+        "pairs": [
+          [
+            "que",
+            "personne ou chose"
+          ],
+          [
+            "quem",
+            "personne après préposition"
+          ],
+          [
+            "onde",
+            "lieu"
+          ]
+        ]
+      },
+      {
+        "type": "type",
+        "title": "Préposition",
+        "prompt": "Traduis : la personne avec qui je travaille.",
+        "answers": [
+          "a pessoa com quem eu trabalho",
+          "a pessoa com quem trabalho"
+        ],
+        "displayAnswer": "a pessoa com quem trabalho"
+      },
+      {
+        "type": "free",
+        "title": "Portrait relié",
+        "prompt": "Décris une personne, un lieu et un objet importants en utilisant que, com quem, onde et de que."
+      }
+    ]
+  },
+  {
+    "title": "Subjonctif présent",
+    "level": "B1.1",
+    "focus": "Subjonctif présent : souhait, conseil, nécessité",
+    "summary": "Utiliser le subjonctif après l’expression du souhait, du conseil, de la nécessité ou du doute.",
+    "alphabet": "Le subjonctif est très vivant en portugais brésilien, notamment après quero que, espero que et é importante que.",
+    "grammar": [
+      "Formation régulière : partir de la forme eu du présent sans -o, puis voyelles inversées : fale, coma, abra.",
+      "Déclencheurs : quero que, espero que, é importante que, talvez.",
+      "Irréguliers fréquents : seja, esteja, tenha, vá, faça, possa, saiba.",
+      "Même sujet : quero viajar. Deux sujets : quero que você viaje."
+    ],
+    "vocab": [
+      [
+        "espero que",
+        "espérou ki",
+        "j’espère que"
+      ],
+      [
+        "quero que",
+        "kérou ki",
+        "je veux que"
+      ],
+      [
+        "é importante que",
+        "é importántchi ki",
+        "il est important que"
+      ],
+      [
+        "talvez",
+        "talvèz",
+        "peut-être"
+      ],
+      [
+        "faça",
+        "fassa",
+        "que vous fassiez"
+      ],
+      [
+        "tenha",
+        "ténya",
+        "que vous ayez"
+      ],
+      [
+        "seja",
+        "séja",
+        "que vous soyez"
+      ],
+      [
+        "possa",
+        "possa",
+        "que vous puissiez"
+      ]
+    ],
+    "dialogue": [
+      [
+        "A",
+        "O que você recomenda?",
+        "",
+        "Que recommandez-vous ?"
+      ],
+      [
+        "B",
+        "É importante que você pratique um pouco todos os dias.",
+        "",
+        "Il est important que vous pratiquiez un peu tous les jours."
+      ],
+      [
+        "A",
+        "Você acha que eu devo falar mais?",
+        "",
+        "Vous pensez que je dois parler davantage ?"
+      ],
+      [
+        "B",
+        "Sim. Espero que você perca o medo de errar.",
+        "",
+        "Oui. J’espère que vous perdrez la peur de vous tromper."
+      ]
+    ],
+    "culture": "Dans la langue réelle, le subjonctif apparaît tôt dans des blocs très mémorisables : tomara que dê certo, espero que sim.",
+    "exercises": [
+      {
+        "type": "choice",
+        "title": "Mode",
+        "prompt": "Après « espero que », on attend généralement :",
+        "options": [
+          "le subjonctif",
+          "l’infinitif personnel uniquement",
+          "le passé composé"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "type",
+        "title": "Subjonctif",
+        "prompt": "Complète : É importante que você ___ todos os dias. (praticar)",
+        "answers": [
+          "pratique"
+        ],
+        "displayAnswer": "pratique"
+      },
+      {
+        "type": "match",
+        "title": "Irréguliers",
+        "prompt": "Associe.",
+        "pairs": [
+          [
+            "faça",
+            "fazer"
+          ],
+          [
+            "tenha",
+            "ter"
+          ],
+          [
+            "seja",
+            "ser"
+          ]
+        ]
+      },
+      {
+        "type": "type",
+        "title": "Deux sujets",
+        "prompt": "Traduis : Je veux que vous veniez demain.",
+        "answers": [
+          "quero que voce venha amanha",
+          "quero que você venha amanhã"
+        ],
+        "displayAnswer": "Quero que você venha amanhã."
+      },
+      {
+        "type": "free",
+        "title": "Conseils",
+        "prompt": "Donne six conseils pour apprendre une langue avec é importante que, espero que, talvez et quero que."
+      }
+    ]
+  },
+  {
+    "title": "Futur du subjonctif",
+    "level": "B1.1",
+    "focus": "Futur du subjonctif avec se et quando",
+    "summary": "Employer quando et se pour parler d’une situation future non encore réalisée.",
+    "alphabet": "Après se et quando, le futur incertain appelle souvent le futur du subjonctif : quando eu chegar, se você puder.",
+    "grammar": [
+      "Pour les verbes réguliers, les formes du futur du subjonctif sont identiques à l’infinitif : falar, comer, abrir.",
+      "Formes irrégulières dérivées du passé : fizer, tiver, for, vier, puder, disser.",
+      "Quand futur : quando eu chegar, eu ligo.",
+      "Condition future : se der tempo, a gente se encontra."
+    ],
+    "vocab": [
+      [
+        "quando eu chegar",
+        "kouandou éou chégar",
+        "quand j’arriverai"
+      ],
+      [
+        "se você puder",
+        "si vossé poudèr",
+        "si vous pouvez"
+      ],
+      [
+        "se der certo",
+        "si dér sértou",
+        "si ça marche"
+      ],
+      [
+        "quando tiver tempo",
+        "kouandou tchivér téïngpou",
+        "quand j’aurai du temps"
+      ],
+      [
+        "se for possível",
+        "si for possivèl",
+        "si c’est possible"
+      ],
+      [
+        "assim que",
+        "assïng ki",
+        "dès que"
+      ],
+      [
+        "avisar",
+        "avizar",
+        "prévenir"
+      ],
+      [
+        "combinar",
+        "kombinar",
+        "convenir / organiser"
+      ]
+    ],
+    "dialogue": [
+      [
+        "A",
+        "Quando você chegar ao hotel, me avise.",
+        "",
+        "Quand vous arriverez à l’hôtel, prévenez-moi."
+      ],
+      [
+        "B",
+        "Claro. E se eu tiver algum problema?",
+        "",
+        "Bien sûr. Et si j’ai un problème ?"
+      ],
+      [
+        "A",
+        "Se não conseguir falar comigo, ligue para a recepção.",
+        "",
+        "Si vous n’arrivez pas à me joindre, appelez la réception."
+      ],
+      [
+        "B",
+        "Combinado.",
+        "",
+        "D’accord."
+      ]
+    ],
+    "culture": "Cette structure est si fréquente qu’il vaut mieux mémoriser des blocs : se eu puder, quando der, se for preciso.",
+    "exercises": [
+      {
+        "type": "choice",
+        "title": "Temps",
+        "prompt": "Complète : Quando eu ___, te ligo. (chegar)",
+        "options": [
+          "chegar",
+          "chego",
+          "cheguei"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "type",
+        "title": "Condition",
+        "prompt": "Traduis : Si j’ai le temps, je vais.",
+        "answers": [
+          "se eu tiver tempo eu vou",
+          "se tiver tempo eu vou"
+        ],
+        "displayAnswer": "Se eu tiver tempo, eu vou."
+      },
+      {
+        "type": "match",
+        "title": "Irréguliers",
+        "prompt": "Associe.",
+        "pairs": [
+          [
+            "fizer",
+            "fazer"
+          ],
+          [
+            "tiver",
+            "ter"
+          ],
+          [
+            "for",
+            "ser / ir"
+          ]
+        ]
+      },
+      {
+        "type": "type",
+        "title": "Moment futur",
+        "prompt": "Traduis : Quand vous arriverez, prévenez-moi.",
+        "answers": [
+          "quando voce chegar me avise",
+          "quando você chegar me avise"
+        ],
+        "displayAnswer": "Quando você chegar, me avise."
+      },
+      {
+        "type": "free",
+        "title": "Plan conditionnel",
+        "prompt": "Organise un déplacement avec quatre conditions en se et quatre étapes introduites par quando/assim que."
+      }
+    ]
+  },
+  {
+    "title": "Futuro do pretérito",
+    "level": "B1.1",
+    "focus": "Futuro do pretérito : hypothèse et politesse",
+    "summary": "Exprimer une hypothèse, une politesse plus soutenue ou une conséquence conditionnelle.",
+    "alphabet": "À l’oral, on entend aussi ia + infinitif : eu ia fazer. La forme en -ria reste très utile et claire.",
+    "grammar": [
+      "Terminaisons : falaria, comeria, abriria ; faríamos, teriam.",
+      "Politesse : gostaria de..., poderia...?, seria possível...?",
+      "Hypothèse : no seu lugar, eu faria... ; com mais tempo, viajaria mais.",
+      "Condition irréelle simple : se eu tivesse tempo, viajaria."
+    ],
+    "vocab": [
+      [
+        "gostaria de",
+        "gostaria dji",
+        "j’aimerais"
+      ],
+      [
+        "poderia",
+        "podéria",
+        "pourrait / pourriez"
+      ],
+      [
+        "seria possível?",
+        "séria possivèl",
+        "serait-ce possible ?"
+      ],
+      [
+        "eu faria",
+        "éou faria",
+        "je ferais"
+      ],
+      [
+        "eu teria",
+        "éou téria",
+        "j’aurais"
+      ],
+      [
+        "no seu lugar",
+        "nou séou lougar",
+        "à votre place"
+      ],
+      [
+        "se eu tivesse tempo",
+        "si éou tchivèssi téïngpou",
+        "si j’avais le temps"
+      ],
+      [
+        "valeria a pena",
+        "valéria a péna",
+        "cela vaudrait la peine"
+      ]
+    ],
+    "dialogue": [
+      [
+        "Cliente",
+        "Gostaria de mudar a data da reserva.",
+        "",
+        "J’aimerais changer la date de la réservation."
+      ],
+      [
+        "Atendente",
+        "Seria possível, mas haveria uma diferença de preço.",
+        "",
+        "Ce serait possible, mais il y aurait une différence de prix."
+      ],
+      [
+        "Cliente",
+        "Você poderia verificar o valor?",
+        "",
+        "Pourriez-vous vérifier le montant ?"
+      ],
+      [
+        "Atendente",
+        "Claro. No seu lugar, eu manteria a data atual.",
+        "",
+        "Bien sûr. À votre place, je garderais la date actuelle."
+      ]
+    ],
+    "culture": "Gostaria de est très utile pour une demande polie dans un service, un e-mail ou un échange professionnel.",
+    "exercises": [
+      {
+        "type": "choice",
+        "title": "Politesse",
+        "prompt": "Quelle demande est la plus polie ?",
+        "options": [
+          "Você poderia verificar?",
+          "Verifica aí.",
+          "Você verifica."
+        ],
+        "answer": 0
+      },
+      {
+        "type": "type",
+        "title": "Souhait",
+        "prompt": "Traduis : J’aimerais changer la date.",
+        "answers": [
+          "eu gostaria de mudar a data",
+          "gostaria de mudar a data"
+        ],
+        "displayAnswer": "Gostaria de mudar a data."
+      },
+      {
+        "type": "match",
+        "title": "Conditionnel",
+        "prompt": "Associe.",
+        "pairs": [
+          [
+            "faria",
+            "je ferais"
+          ],
+          [
+            "teria",
+            "j’aurais"
+          ],
+          [
+            "poderia",
+            "je pourrais / pourriez-vous"
+          ]
+        ]
+      },
+      {
+        "type": "type",
+        "title": "Conseil hypothétique",
+        "prompt": "Traduis : À votre place, je parlerais avec elle.",
+        "answers": [
+          "no seu lugar eu falaria com ela",
+          "no seu lugar falaria com ela"
+        ],
+        "displayAnswer": "No seu lugar, eu falaria com ela."
+      },
+      {
+        "type": "free",
+        "title": "Négociation polie",
+        "prompt": "Rédige ou joue une négociation avec trois demandes en gostaria/poderia et deux alternatives hypothétiques."
+      }
+    ]
+  },
+  {
+    "title": "Discours indirect",
+    "level": "B1.2",
+    "focus": "Discours indirect",
+    "summary": "Rapporter des paroles, une question ou une demande sans citer directement.",
+    "alphabet": "Dans la conversation brésilienne, disse que est extrêmement fréquent. Le décalage des temps est souvent plus souple qu’en français.",
+    "grammar": [
+      "Déclaration : Ela disse: « Estou cansada. » → Ela disse que estava cansada.",
+      "Projet rapporté : Ele disse que ia viajar / viajaria.",
+      "Question rapportée : Ela perguntou onde eu morava.",
+      "Demande : Ele pediu para eu enviar o arquivo."
+    ],
+    "vocab": [
+      [
+        "ele disse que",
+        "éli dissé ki",
+        "il a dit que"
+      ],
+      [
+        "ela perguntou se",
+        "éla pérgountou si",
+        "elle a demandé si"
+      ],
+      [
+        "perguntou onde",
+        "pérgountou ondji",
+        "a demandé où"
+      ],
+      [
+        "pediu para",
+        "pédjiou para",
+        "a demandé de"
+      ],
+      [
+        "contou que",
+        "kontou ki",
+        "a raconté que"
+      ],
+      [
+        "segundo ela",
+        "ségoundou éla",
+        "selon elle"
+      ],
+      [
+        "naquele dia",
+        "nakéli djia",
+        "ce jour-là"
+      ],
+      [
+        "no dia seguinte",
+        "nou djia séguintchi",
+        "le lendemain"
+      ]
+    ],
+    "dialogue": [
+      [
+        "A",
+        "O que a diretora disse?",
+        "",
+        "Qu’a dit la directrice ?"
+      ],
+      [
+        "B",
+        "Ela disse que a reunião começaria às dez.",
+        "",
+        "Elle a dit que la réunion commencerait à dix heures."
+      ],
+      [
+        "A",
+        "Ela pediu alguma coisa?",
+        "",
+        "A-t-elle demandé quelque chose ?"
+      ],
+      [
+        "B",
+        "Pediu para a gente enviar os dados antes.",
+        "",
+        "Elle nous a demandé d’envoyer les données avant."
+      ]
+    ],
+    "culture": "Pour demander à quelqu’un de faire quelque chose, pediu para eu/você + infinitif est très courant et naturel.",
+    "exercises": [
+      {
+        "type": "choice",
+        "title": "Rapporter",
+        "prompt": "« Ela disse: estou cansada » devient :",
+        "options": [
+          "Ela disse que estava cansada.",
+          "Ela disse estar cansada demain.",
+          "Ela perguntou cansada."
+        ],
+        "answer": 0
+      },
+      {
+        "type": "type",
+        "title": "Transformation",
+        "prompt": "Rapporte : Paulo disse: « Vou viajar. »",
+        "answers": [
+          "paulo disse que ia viajar",
+          "paulo disse que viajaria"
+        ],
+        "displayAnswer": "Paulo disse que ia viajar."
+      },
+      {
+        "type": "match",
+        "title": "Verbes introducteurs",
+        "prompt": "Associe.",
+        "pairs": [
+          [
+            "disse que",
+            "a déclaré que"
+          ],
+          [
+            "perguntou se",
+            "a demandé si"
+          ],
+          [
+            "pediu para",
+            "a demandé de"
+          ]
+        ]
+      },
+      {
+        "type": "type",
+        "title": "Demande rapportée",
+        "prompt": "Traduis : Elle m’a demandé d’envoyer le fichier.",
+        "answers": [
+          "ela me pediu para enviar o arquivo",
+          "ela pediu para eu enviar o arquivo"
+        ],
+        "displayAnswer": "Ela me pediu para enviar o arquivo."
+      },
+      {
+        "type": "free",
+        "title": "Compte rendu",
+        "prompt": "Transforme un dialogue de six répliques en compte rendu indirect de 8 à 10 phrases."
+      }
+    ]
+  },
+  {
+    "title": "Passif et structures avec se",
+    "level": "B1.2",
+    "focus": "Passif et structures avec se",
+    "summary": "Comprendre et produire des formulations impersonnelles et passives très courantes.",
+    "alphabet": "Le se passif et le se impersonnel sont très courants dans les annonces, les consignes et la langue professionnelle.",
+    "grammar": [
+      "Passif analytique : o produto é fabricado no Brasil.",
+      "Passif avec se : vendem-se apartamentos ; alugam-se quartos.",
+      "Impersonnel : precisa-se de experiência ; trabalha-se muito aqui.",
+      "Attention à l’accord : vende-se uma casa, vendem-se duas casas."
+    ],
+    "vocab": [
+      [
+        "é produzido",
+        "é prodouzidou",
+        "est produit"
+      ],
+      [
+        "foi criado",
+        "foï kriadou",
+        "a été créé"
+      ],
+      [
+        "vende-se",
+        "véïndji-si",
+        "on vend / à vendre"
+      ],
+      [
+        "vendem-se",
+        "véïndéïng-si",
+        "on vend / à vendre, pluriel"
+      ],
+      [
+        "precisa-se de",
+        "présiza-si dji",
+        "on recherche / il faut"
+      ],
+      [
+        "é proibido",
+        "é proibidou",
+        "c’est interdit"
+      ],
+      [
+        "é permitido",
+        "é permitidou",
+        "c’est autorisé"
+      ],
+      [
+        "o processo",
+        "ou proséssou",
+        "le processus"
+      ]
+    ],
+    "dialogue": [
+      [
+        "A",
+        "Onde esse café é produzido?",
+        "",
+        "Où ce café est-il produit ?"
+      ],
+      [
+        "B",
+        "É produzido em Minas Gerais e vendido em todo o país.",
+        "",
+        "Il est produit dans le Minas Gerais et vendu dans tout le pays."
+      ],
+      [
+        "A",
+        "A empresa está contratando?",
+        "",
+        "L’entreprise recrute ?"
+      ],
+      [
+        "B",
+        "Sim. Precisa-se de uma pessoa com experiência em marketing.",
+        "",
+        "Oui. On recherche une personne expérimentée en marketing."
+      ]
+    ],
+    "culture": "Les petites annonces utilisent beaucoup vende-se, aluga-se et procura-se. Dans un texte formel, l’accord mérite une attention particulière.",
+    "exercises": [
+      {
+        "type": "choice",
+        "title": "Accord",
+        "prompt": "Avec « duas casas », quelle forme est normative ?",
+        "options": [
+          "vendem-se duas casas",
+          "vende-se duas casas",
+          "se vende duas casa"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "type",
+        "title": "Passif",
+        "prompt": "Traduis : Le produit est fabriqué au Brésil.",
+        "answers": [
+          "o produto e fabricado no brasil",
+          "o produto é fabricado no brasil"
+        ],
+        "displayAnswer": "O produto é fabricado no Brasil."
+      },
+      {
+        "type": "match",
+        "title": "Structures",
+        "prompt": "Associe.",
+        "pairs": [
+          [
+            "aluga-se",
+            "à louer"
+          ],
+          [
+            "precisa-se de",
+            "on recherche / il faut"
+          ],
+          [
+            "é proibido",
+            "c’est interdit"
+          ]
+        ]
+      },
+      {
+        "type": "type",
+        "title": "Annonce",
+        "prompt": "Traduis : On vend deux appartements.",
+        "answers": [
+          "vendem se dois apartamentos",
+          "vendem-se dois apartamentos"
+        ],
+        "displayAnswer": "Vendem-se dois apartamentos."
+      },
+      {
+        "type": "free",
+        "title": "Processus",
+        "prompt": "Explique la fabrication ou l’organisation d’un produit avec quatre passifs et deux structures avec se."
+      }
+    ]
+  },
+  {
+    "title": "Opinion et nuance",
+    "level": "B1.3",
+    "focus": "Opinion, nuance et argumentation",
+    "summary": "Donner son avis, nuancer un désaccord et structurer une argumentation courte.",
+    "alphabet": "Les marqueurs de discours rendent l’argumentation plus naturelle que l’accumulation de phrases isolées.",
+    "grammar": [
+      "Opinion : na minha opinião, eu diria que, do meu ponto de vista.",
+      "Nuance : em parte, depende, nem sempre, por outro lado.",
+      "Accord/désaccord : concordo, não concordo totalmente, entendo o ponto, mas...",
+      "Structuration : primeiro, além disso, no entanto, em resumo."
+    ],
+    "vocab": [
+      [
+        "na minha opinião",
+        "na minya opinia-on",
+        "à mon avis"
+      ],
+      [
+        "do meu ponto de vista",
+        "dou méou pointou dji vista",
+        "de mon point de vue"
+      ],
+      [
+        "por um lado",
+        "por oung ladou",
+        "d’un côté"
+      ],
+      [
+        "por outro lado",
+        "por outrou ladou",
+        "de l’autre"
+      ],
+      [
+        "não concordo totalmente",
+        "na-on konkordou totalméntchi",
+        "je ne suis pas entièrement d’accord"
+      ],
+      [
+        "faz sentido",
+        "faz séïntidou",
+        "c’est logique"
+      ],
+      [
+        "a questão principal",
+        "a késta-on prinsipal",
+        "la question principale"
+      ],
+      [
+        "em resumo",
+        "éïng hézoumou",
+        "en résumé"
+      ]
+    ],
+    "dialogue": [
+      [
+        "A",
+        "Você acha que trabalhar de casa é sempre melhor?",
+        "",
+        "Pensez-vous que travailler de chez soi est toujours mieux ?"
+      ],
+      [
+        "B",
+        "Não necessariamente. Por um lado, há mais flexibilidade.",
+        "",
+        "Pas nécessairement. D’un côté, il y a plus de flexibilité."
+      ],
+      [
+        "A",
+        "E por outro lado?",
+        "",
+        "Et de l’autre ?"
+      ],
+      [
+        "B",
+        "Pode haver isolamento. Na minha opinião, o modelo híbrido faz mais sentido.",
+        "",
+        "Il peut y avoir de l’isolement. À mon avis, le modèle hybride est plus logique."
+      ]
+    ],
+    "culture": "Dans un débat brésilien, entendo o seu ponto, mas... permet de marquer un désaccord sans couper brutalement la relation.",
+    "exercises": [
+      {
+        "type": "choice",
+        "title": "Nuance",
+        "prompt": "Quelle expression introduit une réserve ?",
+        "options": [
+          "não concordo totalmente",
+          "com certeza absoluta",
+          "é óbvio"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "type",
+        "title": "Opinion",
+        "prompt": "Traduis : À mon avis, le modèle hybride est meilleur.",
+        "answers": [
+          "na minha opiniao o modelo hibrido e melhor",
+          "na minha opinião o modelo híbrido é melhor"
+        ],
+        "displayAnswer": "Na minha opinião, o modelo híbrido é melhor."
+      },
+      {
+        "type": "match",
+        "title": "Argumentation",
+        "prompt": "Associe.",
+        "pairs": [
+          [
+            "por um lado",
+            "d’un côté"
+          ],
+          [
+            "no entanto",
+            "cependant"
+          ],
+          [
+            "em resumo",
+            "en résumé"
+          ]
+        ]
+      },
+      {
+        "type": "type",
+        "title": "Désaccord",
+        "prompt": "Traduis : Je comprends votre point, mais je ne suis pas entièrement d’accord.",
+        "answers": [
+          "entendo o seu ponto mas nao concordo totalmente",
+          "entendo o seu ponto mas não concordo totalmente"
+        ],
+        "displayAnswer": "Entendo o seu ponto, mas não concordo totalmente."
+      },
+      {
+        "type": "free",
+        "title": "Mini-débat",
+        "prompt": "Défends une opinion sur le télétravail, les réseaux sociaux ou le tourisme en 12 phrases structurées."
+      }
+    ]
+  },
+  {
+    "title": "Registre oral et registre écrit",
+    "level": "B1.3",
+    "focus": "Oral familier, registre neutre et synthèse finale",
+    "summary": "Faire le point sur les formes familières et sur les choix à éviter dans un écrit soigné.",
+    "alphabet": "Le but n’est pas de collectionner du slang, mais de savoir quand une forme est naturelle, neutre ou trop relâchée.",
+    "grammar": [
+      "A gente + singulier est oral et neutre : a gente vai.",
+      "Réductions familières : tá, tô, cê, pra, pro. À éviter dans un écrit formel.",
+      "Marqueurs conversationnels : né?, então, pois é, tipo, enfim.",
+      "Compétence B1 : raconter, expliquer, comparer, donner un avis et gérer un problème concret."
+    ],
+    "vocab": [
+      [
+        "a gente",
+        "a jéntchi",
+        "nous, à l’oral"
+      ],
+      [
+        "tá bom",
+        "ta bong",
+        "d’accord / ça va"
+      ],
+      [
+        "pra / pro",
+        "pra / prou",
+        "pour / vers le, forme orale"
+      ],
+      [
+        "né?",
+        "né",
+        "n’est-ce pas ?"
+      ],
+      [
+        "pois é",
+        "poïz é",
+        "eh oui / c’est ça"
+      ],
+      [
+        "dar certo",
+        "dar sértou",
+        "marcher / réussir"
+      ],
+      [
+        "ficar à vontade",
+        "fikar a vontadji",
+        "être à l’aise / faire comme chez soi"
+      ],
+      [
+        "enfim",
+        "éïnfin",
+        "bref / enfin"
+      ]
+    ],
+    "dialogue": [
+      [
+        "A",
+        "Então, como foi sua experiência no Brasil?",
+        "",
+        "Alors, comment s’est passée votre expérience au Brésil ?"
+      ],
+      [
+        "B",
+        "Foi ótima. No começo eu tinha medo de falar, mas fui ficando mais à vontade.",
+        "",
+        "C’était super. Au début, j’avais peur de parler, mais je me suis peu à peu sentie plus à l’aise."
+      ],
+      [
+        "A",
+        "E o que você faria diferente?",
+        "",
+        "Et que feriez-vous différemment ?"
+      ],
+      [
+        "B",
+        "Eu falaria com mais gente. Se eu voltar, vou participar de mais atividades locais.",
+        "",
+        "Je parlerais avec plus de gens. Si j’y retourne, je participerai à plus d’activités locales."
+      ]
+    ],
+    "culture": "Une expression familière n’est pas automatiquement plus authentique : le plus important reste le choix du registre selon la situation.",
+    "exercises": [
+      {
+        "type": "choice",
+        "title": "Registre",
+        "prompt": "Quelle forme convient le mieux à un e-mail professionnel ?",
+        "options": [
+          "para",
+          "pra",
+          "pro"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "type",
+        "title": "Oral naturel",
+        "prompt": "Traduis de façon orale neutre : Nous allons voir si ça marche.",
+        "answers": [
+          "a gente vai ver se da certo",
+          "a gente vai ver se dá certo",
+          "nos vamos ver se da certo",
+          "nós vamos ver se dá certo"
+        ],
+        "displayAnswer": "A gente vai ver se dá certo."
+      },
+      {
+        "type": "match",
+        "title": "Marqueurs",
+        "prompt": "Associe.",
+        "pairs": [
+          [
+            "pois é",
+            "eh oui / c’est ça"
+          ],
+          [
+            "né?",
+            "n’est-ce pas ?"
+          ],
+          [
+            "enfim",
+            "bref / enfin"
+          ]
+        ]
+      },
+      {
+        "type": "type",
+        "title": "Registre contrôlé",
+        "prompt": "Réécris en neutre : Cê tá pronto pra reunião?",
+        "answers": [
+          "voce esta pronto para a reuniao",
+          "você está pronto para a reunião",
+          "voce esta pronta para a reuniao",
+          "você está pronta para a reunião"
+        ],
+        "displayAnswer": "Você está pronto(a) para a reunião?"
+      },
+      {
+        "type": "free",
+        "title": "Défi final B1",
+        "prompt": "Prépare une production de 3 minutes : raconte une expérience, compare deux options, explique un problème, propose une solution et défends ton opinion."
+      }
+    ]
+  }
+];
+
+    lessons.forEach(lesson => {
+      lesson.exercises.unshift(createMemoryExercise(lesson));
+    });
+
+    let state = loadState();
+    let activeLesson = Number(state.activeLesson || 0);
+
+    const nav = document.getElementById("lessonNav");
+    const container = document.getElementById("lessonContainer");
+    const globalProgressText = document.getElementById("globalProgressText");
+    const globalProgressBar = document.getElementById("globalProgressBar");
+    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+    const mobileOverlay = document.getElementById("mobileOverlay");
+    const mobilePrevBtn = document.getElementById("mobilePrevBtn");
+    const mobileNextBtn = document.getElementById("mobileNextBtn");
+    const mobileTopbarLesson = document.getElementById("mobileTopbarLesson");
+
+    function normalize(value) {
+      return String(value || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[’']/g, "")
+        .replace(/[-_/]/g, " ")
+        .replace(/[^a-z0-9ก-๙\s]/gi, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+
+    function answerForms(value) {
+      const base = normalize(value);
+      return new Set([base, base.replace(/\s+/g, "")]);
+    }
+
+    function isAcceptedAnswer(userValue, acceptedValues) {
+      const userForms = answerForms(userValue);
+      return acceptedValues.some(answer => {
+        for (const form of answerForms(answer)) {
+          if (userForms.has(form)) return true;
+        }
+        return false;
+      });
+    }
+
+
+    function displayAnswer(exercise) {
+      if (exercise.displayAnswer) return exercise.displayAnswer;
+      return exercise.answers[0];
+    }
+
+    function expectedAnswerText(exercise) {
+      return `Réponse attendue : ${displayAnswer(exercise)}`;
+    }
+
+
+    function toneBadges() {
+      return "";
+    }
+
+
+    function createMemoryExercise(lesson) {
+      const items = lesson.vocab.slice(0, 4).map(row => ({
+        cue: row[2],
+        answers: [row[0]],
+        displayAnswer: row[0],
+        tones: ""
+      }));
+
+      return {
+        type: "memory",
+        title: "Ancrage mémoire",
+        prompt: "Cache le tableau de vocabulaire, puis retrouve le mot ou l’expression en portugais. L’objectif est le rappel actif, pas la simple reconnaissance.",
+        items
+      };
+    }
+
+
+    function isPolitenessParticle() {
+      return false;
+    }
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+        return {
+          answers: saved.answers || {},
+          done: saved.done || {},
+          scores: saved.scores || {},
+          notes: saved.notes || {},
+          flashcards: saved.flashcards || {},
+          mobileTabs: saved.mobileTabs || {},
+          activeLesson: saved.activeLesson || 0
+        };
+      } catch (_) {
+        return { answers: {}, done: {}, scores: {}, notes: {}, flashcards: {}, mobileTabs: {}, activeLesson: 0 };
+      }
+    }
+
+    function saveState() {
+      state.activeLesson = activeLesson;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateProgress();
+    }
+
+    function lessonKey(index) {
+      return `l${index}`;
+    }
+
+    function exerciseKey(lessonIndex, exerciseIndex) {
+      return `${lessonKey(lessonIndex)}e${exerciseIndex}`;
+    }
+
+    function render() {
+      renderNav();
+      renderLessons();
+      setActiveLesson(activeLesson, false);
+      updateProgress();
+    }
+
+    function renderNav() {
+      nav.innerHTML = lessons.map((lesson, index) => {
+        const score = state.scores[lessonKey(index)];
+        const scoreText = typeof score === "number" ? `${score}%` : "";
+        return `
+          <button class="nav-item" type="button" data-lesson="${index}" aria-label="Ouvrir la leçon ${index + 1}">
+            <span class="nav-num">${index + 1}</span>
+            <span>
+              <span class="nav-title">${lesson.title}</span>
+              <span class="nav-meta">${lesson.level} · ${lesson.focus}</span>
+            </span>
+            <span class="nav-score">${scoreText}</span>
+          </button>
+        `;
+      }).join("");
+
+      nav.querySelectorAll(".nav-item").forEach(button => {
+        button.addEventListener("click", () => setActiveLesson(Number(button.dataset.lesson)));
+      });
+    }
+
+    const mobileSections = [
+      ["course", "Cours"],
+      ["vocab", "Vocabulaire"],
+      ["cards", "Cartes"],
+      ["dialogue", "Dialogue"],
+      ["exercises", "Exercices"],
+      ["notes", "Notes"]
+    ];
+
+    function activeMobileSection(lessonIndex) {
+      return state.mobileTabs[lessonKey(lessonIndex)] || "course";
+    }
+
+    function renderMobileSectionTabs(lessonIndex) {
+      const active = activeMobileSection(lessonIndex);
+      return `
+        <nav class="mobile-section-tabs" aria-label="Rubriques de la leçon">
+          ${mobileSections.map(([key, label]) => `
+            <button
+              class="mobile-section-tab ${active === key ? "active" : ""}"
+              type="button"
+              data-mobile-tab="${key}"
+              data-mobile-tab-lesson="${lessonIndex}"
+            >${label}</button>
+          `).join("")}
+        </nav>
+      `;
+    }
+
+    function applyMobileSection(lessonIndex, sectionKey = activeMobileSection(lessonIndex), shouldScroll = false, persist = true) {
+      const panel = document.querySelector(`[data-lesson-panel="${lessonIndex}"]`);
+      if (!panel) return;
+      panel.querySelectorAll("[data-mobile-section]").forEach(section => {
+        section.classList.toggle("mobile-section-active", section.dataset.mobileSection === sectionKey);
+      });
+      panel.querySelectorAll("[data-mobile-tab]").forEach(tab => {
+        tab.classList.toggle("active", tab.dataset.mobileTab === sectionKey);
+      });
+      if (persist) {
+        state.mobileTabs[lessonKey(lessonIndex)] = sectionKey;
+        saveState();
+      }
+      if (shouldScroll && isMobileLayout()) {
+        const tabs = panel.querySelector(".mobile-section-tabs");
+        if (tabs) {
+          const top = tabs.getBoundingClientRect().top + window.scrollY - 56;
+          window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+        }
+      }
+    }
+
+    function renderLessons() {
+      container.innerHTML = lessons.map((lesson, index) => `
+        <article class="lesson" id="lesson-${index}" data-lesson-panel="${index}">
+          <header class="lesson-head">
+            <div class="lesson-topline">
+              <span class="pill">Leçon ${index + 1}</span>
+              <span>${lesson.level}</span>
+              <span>${lesson.focus}</span>
+            </div>
+            <h2>${lesson.title}</h2>
+            <p class="lesson-summary">${lesson.summary}</p>
+            ${renderUnitStatus(index)}
+            <div class="lesson-controls">
+              <button class="primary-btn" type="button" data-check-lesson="${index}">Corriger la leçon</button>
+              <button class="ghost-btn" type="button" data-mark-done="${index}">${state.done[lessonKey(index)] ? "Marquer non terminé" : "Marquer terminé"}</button>
+              <button class="reset-lesson-btn" type="button" data-reset-lesson="${index}">Effacer les réponses</button>
+            </div>
+          </header>
+          ${renderMobileSectionTabs(index)}
+          <div class="lesson-body">
+            ${renderCourse(lesson, index)}
+            ${renderExercises(lesson, index)}
+            ${renderNotes(index)}
+            <div class="score-panel mobile-section-group" data-mobile-section="exercises">
+              <div>
+                <strong id="score-${index}">${state.scores[lessonKey(index)] ?? 0}%</strong>
+                <div>Score</div>
+              </div>
+              <button class="primary-btn" type="button" data-check-lesson="${index}">Corriger</button>
+            </div>
+            <div class="footer-nav">
+              <button class="ghost-btn" type="button" data-prev="${index}">Leçon précédente</button>
+              <button class="primary-btn" type="button" data-next="${index}">Leçon suivante</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      container.querySelectorAll("[data-check-lesson]").forEach(button => {
+        button.addEventListener("click", () => checkLesson(Number(button.dataset.checkLesson)));
+      });
+
+      container.querySelectorAll("[data-mark-done]").forEach(button => {
+        button.addEventListener("click", () => toggleDone(Number(button.dataset.markDone)));
+      });
+
+      container.querySelectorAll("[data-reset-lesson]").forEach(button => {
+        button.addEventListener("click", () => resetLessonAnswers(Number(button.dataset.resetLesson)));
+      });
+
+      container.querySelectorAll("[data-mobile-tab]").forEach(button => {
+        button.addEventListener("click", () => {
+          applyMobileSection(
+            Number(button.dataset.mobileTabLesson),
+            button.dataset.mobileTab,
+            true
+          );
+        });
+      });
+
+      lessons.forEach((_, lessonIndex) => {
+        applyMobileSection(lessonIndex, activeMobileSection(lessonIndex), false, false);
+      });
+
+      container.querySelectorAll("[data-prev]").forEach(button => {
+        button.addEventListener("click", () => setActiveLesson(Math.max(0, Number(button.dataset.prev) - 1)));
+      });
+
+      container.querySelectorAll("[data-next]").forEach(button => {
+        button.addEventListener("click", () => setActiveLesson(Math.min(lessons.length - 1, Number(button.dataset.next) + 1)));
+      });
+
+      container.querySelectorAll("input, textarea, select").forEach(input => {
+        input.addEventListener("input", event => {
+          if (!event.target.dataset.key) return;
+          state.answers[event.target.dataset.key] = event.target.value;
+          saveState();
+        });
+        input.addEventListener("change", event => {
+          if (!event.target.dataset.key) return;
+          state.answers[event.target.dataset.key] = event.target.value;
+          saveState();
+        });
+      });
+
+      container.querySelectorAll("[data-note-key]").forEach(note => {
+        note.addEventListener("input", event => {
+          state.notes[event.target.dataset.noteKey] = event.target.value;
+          saveState();
+        });
+      });
+
+      container.querySelectorAll("[data-flashcard]").forEach(card => {
+        card.addEventListener("click", event => {
+          if (event.target.closest("label")) return;
+          event.preventDefault();
+          card.classList.toggle("flipped");
+        });
+      });
+
+      container.querySelectorAll("[data-flashcard-known]").forEach(input => {
+        input.addEventListener("change", event => {
+          event.stopPropagation();
+          state.flashcards[event.target.dataset.flashcardKnown] = event.target.checked;
+          saveState();
+          updateFlashcardCounter(activeLesson);
+        });
+      });
+
+    }
+
+    function renderUnitStatus(index) {
+      const score = state.scores[lessonKey(index)] ?? 0;
+      const done = state.done[lessonKey(index)] ? "Terminé" : "En cours";
+      const mastered = flashcardStats(index).mastered;
+      const total = flashcardStats(index).total;
+      return `
+        <div class="unit-status" aria-label="Progression de cette unité">
+          <div><span>Score</span><strong id="unit-score-${index}">${score}%</strong></div>
+          <div><span>Statut</span><strong id="unit-done-${index}">${done}</strong></div>
+          <div><span>Cartes mémoire</span><strong id="unit-flashcards-${index}">${mastered}/${total}</strong></div>
+        </div>
+      `;
+    }
+
+
+    function renderCourse(lesson, lessonIndex) {
+      const pronunciationTitle = lessonIndex < 6 ? "Prononciation" : "Prononciation et usage";
+      const pronunciationStarter = lessonIndex === 0 ? `
+        <section class="guide" aria-labelledby="pronunciationGuide">
+          <h2 id="pronunciationGuide">Repères de prononciation</h2>
+          <p>Ces repères simplifiés servent de point de départ pour une oreille francophone. Ils ne remplacent pas l’écoute de locuteurs natifs.</p>
+          <div class="tone-cards">
+            <div class="tone-card"><strong>ão</strong><span>Voyelle nasale : não, pão, informação. Le n ne se détache pas.</span></div>
+            <div class="tone-card"><strong>nh</strong><span>Son proche de « gn » : manhã, minha, conhecer.</span></div>
+            <div class="tone-card"><strong>lh</strong><span>Son mouillé : trabalho, mulher, melhor.</span></div>
+            <div class="tone-card"><strong>r / rr</strong><span>Souvent fort au début et dans rr : Rio, rua, carro.</span></div>
+            <div class="tone-card"><strong>ti / di</strong><span>Souvent « tchi / dji » : noite, dia, cidade.</span></div>
+            <div class="tone-card"><strong>e / o final</strong><span>Souvent proches de i / ou : cidade, noite, livro, trabalho.</span></div>
+          </div>
+        </section>
+      ` : "";
+      return `
+        <div class="mobile-section-group" data-mobile-section="course">
+          ${pronunciationStarter}
+          <section class="section">
+            <h3>Cours</h3>
+            <div class="grid-two">
+              <div class="mini-card">
+                <h4>Grammaire</h4>
+                <ul>${lesson.grammar.map(item => `<li>${item}</li>`).join("")}</ul>
+              </div>
+              <div class="mini-card">
+                <h4>${pronunciationTitle}</h4>
+                <p>${lesson.alphabet}</p>
+                <div class="note">${lesson.culture}</div>
+              </div>
+            </div>
+          </section>
+        </div>
+        <div class="mobile-section-group" data-mobile-section="vocab">
+          <section class="section">
+            <h3>Vocabulaire</h3>
+            <table class="vocab-table">
+              <thead><tr><th>Portugais brésilien</th><th>Repère oral</th><th>Français</th></tr></thead>
+              <tbody>
+                ${lesson.vocab.map(row => `
+                  <tr>
+                    <td><strong>${row[0]}</strong></td>
+                    <td class="translit">${row[1]}</td>
+                    <td>${row[2]}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </section>
+        </div>
+        ${renderFlashcards(lesson, lessonIndex)}
+        <div class="mobile-section-group" data-mobile-section="dialogue">
+          <section class="section">
+            <h3>Dialogue</h3>
+            <div class="dialogue">
+              ${lesson.dialogue.map(line => renderDialogueLine(line)).join("")}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+
+    function renderDialogueLine(line) {
+      const note = line[2] ? `<br><span class="translit">${line[2]}</span>` : "";
+      return `
+        <div class="line">
+          <b>${line[0]}</b> <span><strong>${line[1]}</strong></span>${note}<br>
+          <span>${line[3]}</span>
+        </div>
+      `;
+    }
+
+
+    function flashcardItems(lesson) {
+      return lesson.vocab.slice(0, 8).map(row => ({
+        portuguese: row[0],
+        pronunciation: row[1],
+        french: row[2]
+      }));
+    }
+
+    function flashcardKey(lessonIndex, cardIndex) {
+      return `${lessonKey(lessonIndex)}f${cardIndex}`;
+    }
+
+    function flashcardStats(lessonIndex) {
+      const total = flashcardItems(lessons[lessonIndex]).length;
+      let mastered = 0;
+      for (let idx = 0; idx < total; idx += 1) {
+        if (state.flashcards[flashcardKey(lessonIndex, idx)]) mastered += 1;
+      }
+      return { mastered, total };
+    }
+
+    function updateFlashcardCounter(lessonIndex) {
+      const node = document.getElementById(`unit-flashcards-${lessonIndex}`);
+      if (!node) return;
+      const stats = flashcardStats(lessonIndex);
+      node.textContent = `${stats.mastered}/${stats.total}`;
+    }
+
+
+    function renderFlashcards(lesson, lessonIndex) {
+      return `
+        <section class="section mobile-section-group" data-mobile-section="cards">
+          <h3>Cartes mémoire</h3>
+          <div class="flashcard-grid">
+            ${flashcardItems(lesson).map((item, idx) => {
+              const key = flashcardKey(lessonIndex, idx);
+              const checked = state.flashcards[key] ? "checked" : "";
+              return `
+                <article class="flashcard" data-flashcard="${key}">
+                  <button class="flashcard-btn" type="button" aria-label="Retourner la carte">
+                    <span class="flashcard-front">
+                      <span class="flashcard-label">Recto</span>
+                      <span class="flashcard-main">${item.french}</span>
+                      <span class="flashcard-extra">Clique pour vérifier.</span>
+                    </span>
+                    <span class="flashcard-back">
+                      <span class="flashcard-label">Verso</span>
+                      <span class="flashcard-main">${item.portuguese}</span>
+                      <span class="flashcard-extra">${item.pronunciation}</span>
+                    </span>
+                  </button>
+                  <label class="flashcard-check">
+                    <input type="checkbox" data-flashcard-known="${key}" ${checked}>
+                    Je la connais
+                  </label>
+                </article>
+              `;
+            }).join("")}
+          </div>
+        </section>
+      `;
+    }
+
+
+    function renderNotes(lessonIndex) {
+      const key = lessonKey(lessonIndex);
+      const value = state.notes[key] || "";
+      return `
+        <section class="notes-panel mobile-section-group" data-mobile-section="notes">
+          <h3>Notes</h3>
+          <p>Note ici les points à retenir, les formes à revoir ou des exemples utiles. Le contenu reste enregistré dans ce navigateur.</p>
+          <textarea data-note-key="${key}" placeholder="Notes pour cette leçon...">${escapeHtml(value)}</textarea>
+        </section>
+      `;
+    }
+
+
+    function simplePhonetic(value) {
+      return String(value || "").trim();
+    }
+
+    function renderExercises(lesson, lessonIndex) {
+      return `
+        <section class="section mobile-section-group" data-mobile-section="exercises">
+          <h3>Exercices</h3>
+          ${lesson.exercises.map((exercise, exerciseIndex) => renderExercise(exercise, lessonIndex, exerciseIndex)).join("")}
+        </section>
+      `;
+    }
+
+    function renderExercise(exercise, lessonIndex, exerciseIndex) {
+      const key = exerciseKey(lessonIndex, exerciseIndex);
+      const value = state.answers[key] || "";
+      const typeLabel = {
+        choice: "QCM",
+        type: "Réponse courte",
+        match: "Association",
+        memory: "Mémorisation",
+        free: "Production libre"
+      }[exercise.type];
+
+      let body = "";
+      if (exercise.type === "choice") {
+        body = `<div class="choices">${exercise.options.map((option, idx) => `
+          <label class="choice">
+            <input type="radio" name="${key}" data-key="${key}" value="${idx}" ${String(value) === String(idx) ? "checked" : ""}>
+            <span>${option}</span>
+          </label>
+        `).join("")}</div>`;
+      }
+
+      if (exercise.type === "type") {
+        body = `<input class="answer-input" data-key="${key}" value="${escapeAttr(value)}" placeholder="Tape ta réponse ici">`;
+      }
+
+      if (exercise.type === "free") {
+        body = `<textarea data-key="${key}" placeholder="Écris librement. Cette réponse est sauvegardée mais non notée automatiquement.">${escapeHtml(value)}</textarea>`;
+      }
+
+      if (exercise.type === "match") {
+        const options = exercise.pairs.map(pair => pair[1]).sort((a, b) => a.localeCompare(b, "fr"));
+        body = `<div class="match-grid">${exercise.pairs.map((pair, idx) => {
+          const matchKey = `${key}m${idx}`;
+          const saved = state.answers[matchKey] || "";
+          return `
+            <div class="match-row">
+              <div class="mini-card"><span class="thai">${pair[0]}</span></div>
+              <select data-key="${matchKey}">
+                <option value="">Choisir...</option>
+                ${options.map(option => `<option value="${escapeAttr(option)}" ${saved === option ? "selected" : ""}>${option}</option>`).join("")}
+              </select>
+            </div>
+          `;
+        }).join("")}</div>`;
+      }
+
+      if (exercise.type === "memory") {
+        body = `
+          <p class="memory-rule">Méthode : lis le vocabulaire, détourne les yeux, puis réponds. Si tu dois remonter au tableau, recommence l’exercice après 30 secondes.</p>
+          <div class="memory-grid">
+            ${exercise.items.map((item, idx) => {
+              const memoryKey = `${key}m${idx}`;
+              const saved = state.answers[memoryKey] || "";
+              return `
+                <div class="memory-row">
+                  <div class="memory-cue">${item.cue}${item.tones}</div>
+                  <input class="answer-input" data-key="${memoryKey}" value="${escapeAttr(saved)}" placeholder="Mot ou expression en portugais">
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+      }
+
+      return `
+        <div class="exercise" data-exercise="${key}" data-type="${exercise.type}">
+          <div class="exercise-head">
+            <p class="exercise-title">${exercise.title}</p>
+            <span class="exercise-kind">${typeLabel}</span>
+          </div>
+          <p class="prompt">${exercise.prompt}</p>
+          ${body}
+          <div class="feedback" id="feedback-${key}"></div>
+        </div>
+      `;
+    }
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      }[char]));
+    }
+
+    function escapeAttr(value) {
+      return escapeHtml(value).replace(/"/g, "&quot;");
+    }
+
+    function isMobileLayout() {
+      return window.matchMedia("(max-width: 980px)").matches;
+    }
+
+    function setSidebarOpen(open) {
+      document.body.classList.toggle("sidebar-open", open);
+      if (mobileOverlay) {
+        mobileOverlay.setAttribute("aria-hidden", open ? "false" : "true");
+      }
+    }
+
+    function updateMobileChrome() {
+      const lesson = lessons[activeLesson];
+      if (!lesson) return;
+      const label = `Leçon ${activeLesson + 1} · ${lesson.title}`;
+      if (mobileTopbarLesson) mobileTopbarLesson.textContent = label;
+      if (mobilePrevBtn) mobilePrevBtn.disabled = activeLesson === 0;
+      if (mobileNextBtn) mobileNextBtn.disabled = activeLesson === lessons.length - 1;
+    }
+
+    function setActiveLesson(index, shouldScroll = true) {
+      activeLesson = index;
+      document.querySelectorAll("[data-lesson-panel]").forEach(panel => {
+        panel.classList.toggle("active", Number(panel.dataset.lessonPanel) === index);
+      });
+      document.querySelectorAll(".nav-item").forEach(item => {
+        item.classList.toggle("active", Number(item.dataset.lesson) === index);
+      });
+      saveState();
+      updateMobileChrome();
+      applyMobileSection(index, activeMobileSection(index), false, false);
+      setSidebarOpen(false);
+      if (!shouldScroll) return;
+      const target = document.getElementById(`lesson-${index}`);
+      if (target) {
+        const offset = isMobileLayout() ? 78 : 18;
+        const top = target.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function toggleDone(index) {
+      const key = lessonKey(index);
+      state.done[key] = !state.done[key];
+      saveState();
+      render();
+    }
+
+    function resetLessonAnswers(index) {
+      const key = lessonKey(index);
+      const exercisePrefix = `${key}e`;
+
+      if (!confirm("Effacer les réponses et le score de cette leçon ? Les notes personnelles et les flashcards seront conservées.")) {
+        return;
+      }
+
+      Object.keys(state.answers).forEach(answerKey => {
+        if (answerKey.startsWith(exercisePrefix)) {
+          delete state.answers[answerKey];
+        }
+      });
+
+      delete state.scores[key];
+      state.done[key] = false;
+      saveState();
+      render();
+    }
+
+    function checkLesson(index) {
+      const lesson = lessons[index];
+      let total = 0;
+      let correct = 0;
+
+      lesson.exercises.forEach((exercise, exerciseIndex) => {
+        const key = exerciseKey(index, exerciseIndex);
+        const feedback = document.getElementById(`feedback-${key}`);
+        if (!feedback) return;
+
+        feedback.className = "feedback";
+        feedback.textContent = "";
+
+        if (exercise.type === "free") {
+          const value = state.answers[key] || "";
+          if (value.trim().length > 10) {
+            feedback.classList.add("ok");
+            feedback.textContent = "Réponse sauvegardée. Relis, puis reformule sans regarder.";
+          } else {
+            feedback.classList.add("bad");
+            feedback.textContent = "Réponse sauvegardée, mais essaie d’écrire une phrase complète.";
+          }
+          return;
+        }
+
+        if (exercise.type === "memory") {
+          let memoryCorrect = 0;
+          total += exercise.items.length;
+          exercise.items.forEach((item, idx) => {
+            const memoryKey = `${key}m${idx}`;
+            if (isAcceptedAnswer(state.answers[memoryKey], item.answers)) memoryCorrect += 1;
+          });
+          correct += memoryCorrect;
+          const isCorrect = memoryCorrect === exercise.items.length;
+          feedback.classList.add(isCorrect ? "ok" : "bad");
+          feedback.textContent = isCorrect
+            ? "Mémoire active validée."
+            : `${memoryCorrect}/${exercise.items.length} retrouvés. Revois le tableau, cache-le, puis recommence.`;
+          return;
+        }
+
+        total += 1;
+
+        if (exercise.type === "choice") {
+          const isCorrect = Number(state.answers[key]) === exercise.answer;
+          updateFeedback(feedback, isCorrect, `Réponse attendue : ${exercise.options[exercise.answer]}`);
+          if (isCorrect) correct += 1;
+        }
+
+        if (exercise.type === "type") {
+          const isCorrect = isAcceptedAnswer(state.answers[key], exercise.answers);
+          updateFeedback(feedback, isCorrect, expectedAnswerText(exercise));
+          if (isCorrect) correct += 1;
+        }
+
+        if (exercise.type === "match") {
+          const isCorrect = exercise.pairs.every((pair, idx) => {
+            const matchKey = `${key}m${idx}`;
+            return state.answers[matchKey] === pair[1];
+          });
+          updateFeedback(feedback, isCorrect, "Vérifie les associations puis réessaie.");
+          if (isCorrect) correct += 1;
+        }
+      });
+
+      const score = total ? Math.round((correct / total) * 100) : 0;
+      state.scores[lessonKey(index)] = score;
+      if (score >= 80) state.done[lessonKey(index)] = true;
+      saveState();
+      renderNav();
+      const scoreNode = document.getElementById(`score-${index}`);
+      if (scoreNode) scoreNode.textContent = `${score}%`;
+      const unitScoreNode = document.getElementById(`unit-score-${index}`);
+      if (unitScoreNode) unitScoreNode.textContent = `${score}%`;
+      const unitDoneNode = document.getElementById(`unit-done-${index}`);
+      if (unitDoneNode) unitDoneNode.textContent = state.done[lessonKey(index)] ? "Terminé" : "En cours";
+    }
+
+    function updateFeedback(node, isCorrect, hint) {
+      node.classList.add(isCorrect ? "ok" : "bad");
+      node.textContent = isCorrect ? "Correct. Garde le rythme." : `À revoir. ${hint}`;
+    }
+
+    function updateProgress() {
+      const doneCount = lessons.filter((_, index) => state.done[lessonKey(index)]).length;
+      const answeredCount = Object.values(state.answers).filter(value => String(value || "").trim()).length;
+      const answerWeight = Math.min(lessons.length, Math.floor(answeredCount / 5));
+      const percent = Math.round(((doneCount + answerWeight * 0.35) / lessons.length) * 100);
+      const capped = Math.min(100, percent);
+      globalProgressText.textContent = `${capped}%`;
+      globalProgressBar.style.width = `${capped}%`;
+    }
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      if (!confirm("Réinitialiser toutes les réponses, scores et progressions ?")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      state = loadState();
+      activeLesson = 0;
+      render();
+    });
+
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "progression-portugais-bresilien-a1-b1.json";
+      link.click();
+      URL.revokeObjectURL(url);
+    });
+
+    render();
+  </script>
+</body>
+</html>
